@@ -11,7 +11,6 @@ import Contact from "./Pages/Contact";
 import Blogs from "./Pages/Blogs";
 import Faqs from "./Pages/Faqs";
 import Cta from "./Pages/Cta";
-import Whychooseus from "./Pages/Whychooseus";
 
 import "./App.css";
 
@@ -31,7 +30,7 @@ function App() {
             <Route path="/blogs" element={<Blogs />} />
             <Route path="/faqs" element={<Faqs />} />
             <Route path="/cta" element={<Cta />} />
-            <Route path="/whychooseus" element={<Whychooseus />} />
+
           </Routes>
         </main>
 
