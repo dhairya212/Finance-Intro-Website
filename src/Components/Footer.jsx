@@ -65,11 +65,11 @@ function Footer() {
       {/* Footer Bottom */}
       <div className="footer-bottom">
         <p>
-          © {new Date().getFullYear()} Dharma Fin Solution.
+          {new Date().getFullYear()} Dharma Fin Solution.
           All Rights Reserved.
         </p>
 
-        <p>Designed with care for your financial future.</p>
+        <p>Thank you for visiting our website.</p>
       </div>
 
     </footer>
