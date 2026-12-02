@@ -1,4 +1,3 @@
-
 import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
@@ -8,25 +7,37 @@ import Footer from "./Components/Footer";
 import Home from "./Pages/Home";
 import About from "./Pages/About";
 import Services from "./Pages/Services";
-import Blogs from "./Pages/Blogs";
 import Contact from "./Pages/Contact";
+import Blogs from "./Pages/Blogs";
+import Faqs from "./Pages/Faqs";
+import Cta from "./Pages/Cta";
+import Whychooseus from "./Pages/Whychooseus";
 
 import "./App.css";
 
 function App() {
   return (
     <BrowserRouter>
-      <Header />
+      <div className="app-container">
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/blogs" element={<Blogs />} />
-        <Route path="/contact" element={<Contact />} />
-      </Routes>
+        <Header />
 
-      <Footer />
+        <main className="main-content">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/blogs" element={<Blogs />} />
+            <Route path="/faqs" element={<Faqs />} />
+            <Route path="/cta" element={<Cta />} />
+            <Route path="/whychooseus" element={<Whychooseus />} />
+          </Routes>
+        </main>
+
+        <Footer />
+
+      </div>
     </BrowserRouter>
   );
 }
