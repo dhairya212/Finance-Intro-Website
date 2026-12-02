@@ -77,7 +77,7 @@ function Contact() {
             <div className="contact-icon">📧</div>
             <div>
               <h3>Email Address</h3>
-              <p>info@yourcompany.com</p>
+              <p>info@dharmafin.com</p>
             </div>
           </div>
 
@@ -85,7 +85,7 @@ function Contact() {
             <div className="contact-icon">📞</div>
             <div>
               <h3>Phone Number</h3>
-              <p>+91 XXXXX XXXXX</p>
+              <p>+91 9429424019</p>
             </div>
           </div>
 

@@ -1,0 +1,144 @@
+.faqs-container {
+  width: 100%;
+  background: #f8fafc;
+  overflow: hidden;
+}
+
+/* Hero Section */
+.faqs-hero {
+  background: linear-gradient(135deg, #0d47a1, #2563eb);
+  color: white;
+  text-align: center;
+  padding: 80px 8%;
+}
+
+.faqs-hero h1 {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.faqs-hero p {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* FAQ Section */
+.faqs-section {
+  max-width: 900px;
+  margin: auto;
+  padding: 70px 20px;
+}
+
+.faqs-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.faqs-heading h2 {
+  color: #12336b;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.faqs-heading p {
+  color: #64748b;
+}
+
+/* FAQ Items */
+.faqs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.faq-item {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.faq-question {
+  width: 100%;
+  border: none;
+  background: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  cursor: pointer;
+  color: #12336b;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.faq-question:hover {
+  background: #eff6ff;
+}
+
+.faq-icon {
+  color: #2563eb;
+  font-size: 25px;
+  margin-left: 15px;
+}
+
+.faq-answer {
+  padding: 0 20px 20px;
+  color: #64748b;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+/* Contact Section */
+.faqs-contact {
+  background: #eaf2ff;
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.faqs-contact h2 {
+  color: #12336b;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.faqs-contact p {
+  color: #64748b;
+  margin-bottom: 22px;
+}
+
+.faqs-btn {
+  display: inline-block;
+  background: #2563eb;
+  color: white;
+  padding: 13px 28px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.faqs-btn:hover {
+  background: #12336b;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .faqs-hero h1 {
+    font-size: 29px;
+  }
+
+  .faqs-section {
+    padding: 45px 15px;
+  }
+
+  .faqs-heading h2 {
+    font-size: 25px;
+  }
+
+  .faq-question {
+    font-size: 15px;
+    padding: 16px;
+  }
+}
