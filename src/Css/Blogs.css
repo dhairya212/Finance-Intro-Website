@@ -1,0 +1,168 @@
+.blogs-container {
+  width: 100%;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+/* Blogs Hero */
+.blogs-hero {
+  background: linear-gradient(135deg, #0d47a1, #2563eb);
+  color: white;
+  text-align: center;
+  padding: 80px 8%;
+}
+
+.blogs-hero h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.blogs-hero p {
+  font-size: 17px;
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.7;
+}
+
+/* Blog Section */
+.blogs-section {
+  padding: 70px 8%;
+}
+
+.blogs-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.blogs-heading h2 {
+  font-size: 32px;
+  color: #12336b;
+  margin-bottom: 10px;
+}
+
+.blogs-heading p {
+  color: #64748b;
+}
+
+/* Blog Cards */
+.blogs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.blog-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+.blog-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.13);
+}
+
+.blog-image {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.blog-content {
+  padding: 22px;
+}
+
+.blog-category {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.blog-date {
+  color: #64748b;
+  font-size: 13px;
+  margin: 14px 0 10px;
+}
+
+.blog-content h3 {
+  color: #12336b;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.blog-description {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.blog-btn {
+  display: inline-block;
+  color: #2563eb;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.blog-btn:hover {
+  color: #12336b;
+}
+
+/* Contact CTA */
+.blogs-cta {
+  background: #eaf2ff;
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.blogs-cta h2 {
+  color: #12336b;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.blogs-cta p {
+  color: #64748b;
+  margin-bottom: 22px;
+}
+
+.blog-contact-btn {
+  display: inline-block;
+  background: #2563eb;
+  color: white;
+  padding: 13px 28px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.blog-contact-btn:hover {
+  background: #12336b;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .blogs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .blogs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .blogs-hero h1 {
+    font-size: 30px;
+  }
+
+  .blogs-section {
+    padding: 45px 5%;
+  }
+}
