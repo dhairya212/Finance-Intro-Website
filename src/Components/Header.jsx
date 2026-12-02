@@ -9,7 +9,7 @@ function Header() {
       {/* Website Logo */}
       <div className="logo">
         <Link to="/">
-          <h2>Dharma <span>Fin Solution</span></h2>
+          <h2>Karma <span>Fin Solution</span></h2>
         </Link>
       </div>
 

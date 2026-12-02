@@ -55,8 +55,8 @@ function Footer() {
           <h3>Contact Information</h3>
 
           <p>📍 India</p>
-          <p>📞 Add Your Phone Number</p>
-          <p>✉️ Add Your Email Address</p>
+          <p>📞 Phone:-9429424019,7984384365</p>
+          <p>✉️ E-mail:-info@dharmafin.com</p>
           <p>🕒 Monday - Saturday</p>
         </div>
 

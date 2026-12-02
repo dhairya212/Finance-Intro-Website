@@ -30,7 +30,7 @@ function App() {
             <Route path="/blogs" element={<Blogs />} />
             <Route path="/faqs" element={<Faqs />} />
             <Route path="/cta" element={<Cta />} />
-
+    
           </Routes>
         </main>
 
