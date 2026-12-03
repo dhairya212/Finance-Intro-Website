@@ -7,6 +7,7 @@ import Footer from "./Components/Footer";
 import Home from "./Pages/Home";
 import About from "./Pages/About";
 import Services from "./Pages/Services";
+import WhyChooseUs from "./Pages/Whychooseus";
 import Contact from "./Pages/Contact";
 import Blogs from "./Pages/Blogs";
 import Faqs from "./Pages/Faqs";
@@ -26,6 +27,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
+            <Route path="/whychooseus" element={<WhyChooseUs />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/blogs" element={<Blogs />} />
             <Route path="/faqs" element={<Faqs />} />

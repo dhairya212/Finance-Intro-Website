@@ -46,6 +46,7 @@ function Home() {
 
         <div className="hero-content">
 
+
           <span className="hero-tag">
             YOUR FINANCIAL FUTURE STARTS HERE
           </span>
