@@ -10,7 +10,7 @@
   border-bottom: 1px solid #e5e7eb;
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 10000;
   box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
 }
 
@@ -36,7 +36,7 @@
 /* Logo Image */
 .dharma-logo-img {
   width: 220px;
-  height: 90px;
+  height: 50px;
   object-fit: contain;
   display: block;
   transition: transform 0.3s ease;
