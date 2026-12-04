@@ -89,3 +89,36 @@ button {
     font-size: 14px;
   }
 }
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  padding-top: 80px;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+} 
+
+.main-content {
+  flex: 1;
+  width: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}

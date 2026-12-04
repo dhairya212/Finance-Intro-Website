@@ -1,4 +1,3 @@
-
 * {
   box-sizing: border-box;
 }
@@ -8,7 +7,7 @@
   background: #ffffff;
   padding: 15px 5%;
   border-bottom: 1px solid #e5e7eb;
-  position: sticky;
+  position: fixed;
   top: 0;
   z-index: 10000;
   box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
@@ -132,6 +131,7 @@
   .dharma-header-btn {
     display: none;
   }
+<<<<<<< HEAD
 }
 
 
@@ -273,4 +273,6 @@
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+=======
+>>>>>>> f700c5d52cb51f955716937404084e6e9abb562c
 }
