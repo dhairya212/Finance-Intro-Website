@@ -385,3 +385,226 @@
   }
 
 }
+
+
+/*animations*/
+/* Card Hover Animation */
+
+.service-card,
+.blog-card,
+.about-card,
+.faq-card {
+  transition: all 0.4s ease;
+}
+
+.service-card:hover,
+.blog-card:hover,
+.about-card:hover,
+.faq-card:hover {
+  transform: translateY(-8px);
+}
+
+
+
+
+
+/* =================================
+   SERVICES PAGE ANIMATIONS
+================================= */
+
+/* Hero Content Slide Animation */
+
+.services-hero-content {
+  animation: servicesSlideLeft 1s ease both;
+}
+
+.services-hero-card {
+  animation: servicesSlideRight 1s ease both;
+}
+
+/* Hero Icon Floating Animation */
+
+.services-hero-icon {
+  animation: servicesFloat 3s ease-in-out infinite;
+}
+
+/* Hero Button Animation */
+
+.services-hero-btn {
+  transition: all 0.3s ease;
+}
+
+.services-hero-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(18, 52, 90, 0.2);
+}
+
+/* Introduction Animation */
+
+.services-intro {
+  animation: servicesFadeUp 1s ease both;
+}
+
+/* Service Cards Animation */
+
+.services-card {
+  animation: servicesFadeUp 0.8s ease both;
+  transition: transform 0.4s ease,
+              box-shadow 0.4s ease;
+}
+
+.services-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(18, 52, 90, 0.15);
+}
+
+/* Service Icons Animation */
+
+.services-icon {
+  transition: transform 0.4s ease;
+}
+
+.services-card:hover .services-icon {
+  transform: scale(1.15) rotate(5deg);
+}
+
+/* Service Contact Link Animation */
+
+.service-contact-link {
+  transition: all 0.3s ease;
+}
+
+.service-contact-link:hover {
+  transform: translateX(6px);
+}
+
+/* Benefits Content Animation */
+
+.benefits-content {
+  animation: servicesSlideLeft 1s ease both;
+}
+
+/* Benefits Card Animation */
+
+.benefits-card {
+  animation: servicesZoom 1s ease both;
+  transition: transform 0.4s ease,
+              box-shadow 0.4s ease;
+}
+
+.benefits-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(18, 52, 90, 0.15);
+}
+
+/* Benefits Icon Animation */
+
+.benefits-icon {
+  animation: servicesFloat 3s ease-in-out infinite;
+}
+
+/* CTA Section Animation */
+
+.services-cta h2,
+.services-cta p {
+  animation: servicesFadeUp 1s ease both;
+}
+
+/* CTA Button Animation */
+
+.services-cta-btn {
+  transition: all 0.3s ease;
+}
+
+.services-cta-btn:hover {
+  transform: translateY(-5px) scale(1.04);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* =================================
+   KEYFRAMES
+================================= */
+
+@keyframes servicesFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes servicesSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes servicesSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes servicesFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes servicesZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .services-hero-content,
+  .services-hero-card,
+  .services-hero-icon,
+  .services-intro,
+  .services-card,
+  .benefits-content,
+  .benefits-card,
+  .benefits-icon,
+  .services-cta h2,
+  .services-cta p {
+    animation: none !important;
+  }
+
+  .services-card,
+  .services-hero-btn,
+  .services-cta-btn,
+  .benefits-card {
+    transition: none !important;
+  }
+}

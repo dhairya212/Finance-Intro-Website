@@ -475,3 +475,239 @@
 
 }
 
+
+/* =================================
+   ABOUT PAGE ANIMATIONS
+================================= */
+
+/* HERO SECTION */
+
+.about-hero-content {
+  animation: aboutSlideLeft 1s ease both;
+}
+
+.about-hero-card {
+  animation: aboutSlideRight 1s ease both;
+}
+
+/* HERO CARD ICON */
+
+.about-card-icon {
+  animation: aboutFloat 3s ease-in-out infinite;
+}
+
+/* ABOUT BUTTON */
+
+.about-btn {
+  transition: all 0.3s ease;
+}
+
+.about-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(18, 52, 90, 0.2);
+}
+
+/* INTRO SECTION */
+
+.about-intro-image {
+  animation: aboutZoom 1s ease both;
+  transition: transform 0.4s ease;
+}
+
+.about-intro-image:hover {
+  transform: scale(1.03);
+}
+
+.about-intro-content {
+  animation: aboutSlideRight 1s ease both;
+}
+
+/* INTRO ICON */
+
+.intro-icon {
+  animation: aboutFloat 3s ease-in-out infinite;
+}
+
+/* MISSION AND VISION CARDS */
+
+.mission-card {
+  animation: aboutFadeUp 0.8s ease both;
+  transition: transform 0.4s ease,
+              box-shadow 0.4s ease;
+}
+
+.mission-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(18, 52, 90, 0.12);
+}
+
+.mission-icon {
+  transition: transform 0.4s ease;
+}
+
+.mission-card:hover .mission-icon {
+  transform: scale(1.15) rotate(5deg);
+}
+
+/* CORE VALUES */
+
+.about-heading {
+  animation: aboutFadeUp 1s ease both;
+}
+
+.value-card {
+  animation: aboutFadeUp 0.8s ease both;
+  transition: transform 0.4s ease,
+              box-shadow 0.4s ease;
+}
+
+.value-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(18, 52, 90, 0.13);
+}
+
+/* VALUE ICON */
+
+.value-icon {
+  transition: transform 0.4s ease;
+}
+
+.value-card:hover .value-icon {
+  transform: scale(1.15) rotate(8deg);
+}
+
+/* WHY CHOOSE US */
+
+.about-why-content {
+  animation: aboutSlideLeft 1s ease both;
+}
+
+.about-why-image {
+  animation: aboutZoom 1s ease both;
+  transition: transform 0.4s ease,
+              box-shadow 0.4s ease;
+}
+
+.about-why-image:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(18, 52, 90, 0.2);
+}
+
+/* WHY ICON */
+
+.why-icon {
+  animation: aboutFloat 3s ease-in-out infinite;
+}
+
+/* CTA SECTION */
+
+.about-cta h2,
+.about-cta p {
+  animation: aboutFadeUp 1s ease both;
+}
+
+/* CTA BUTTON */
+
+.about-cta-btn {
+  transition: all 0.3s ease;
+}
+
+.about-cta-btn:hover {
+  transform: translateY(-5px) scale(1.04);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* =================================
+   KEYFRAMES
+================================= */
+
+@keyframes aboutFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aboutSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes aboutSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes aboutZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes aboutFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hero-content,
+  .about-hero-card,
+  .about-card-icon,
+  .about-intro-image,
+  .about-intro-content,
+  .intro-icon,
+  .mission-card,
+  .about-heading,
+  .value-card,
+  .about-why-content,
+  .about-why-image,
+  .why-icon,
+  .about-cta h2,
+  .about-cta p {
+    animation: none !important;
+  }
+
+  .about-btn,
+  .mission-card,
+  .value-card,
+  .about-why-image,
+  .about-cta-btn {
+    transition: none !important;
+  }
+}
+
+

@@ -132,3 +132,122 @@
     margin-top: 30px;
   }
 }
+
+/* =========================================
+   FOOTER ANIMATIONS
+========================================= */
+
+/* FOOTER MAIN ANIMATION */
+
+.footer {
+  animation: footerFadeUp 1s ease both;
+}
+
+/* FOOTER BOXES */
+
+.footer-box {
+  animation: footerFadeUp 0.8s ease both;
+  transition: transform 0.4s ease;
+}
+
+.footer-box:hover {
+  transform: translateY(-5px);
+}
+
+/* FOOTER LOGO */
+
+.footer-box h2 {
+  transition: color 0.3s ease;
+}
+
+.footer-box h2:hover {
+  color: #42a5f5;
+}
+
+.footer-box h2 span {
+  transition: color 0.3s ease;
+}
+
+/* FOOTER HEADINGS */
+
+.footer-box h3 {
+  transition: all 0.3s ease;
+}
+
+.footer-box h3:hover {
+  color: #ffffff;
+  transform: translateX(5px);
+}
+
+/* FOOTER LINKS */
+
+.footer-box ul li a {
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.footer-box ul li a:hover {
+  color: #42a5f5;
+  padding-left: 8px;
+  transform: translateX(3px);
+}
+
+/* SOCIAL LINKS */
+
+.footer-social a {
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.footer-social a:hover {
+  color: #42a5f5;
+  transform: translateY(-5px) scale(1.08);
+}
+
+/* FOOTER BOTTOM */
+
+.footer-bottom {
+  animation: footerFadeUp 1.2s ease both;
+  transition: border-color 0.3s ease;
+}
+
+.footer-bottom:hover {
+  border-color: #42a5f5;
+}
+
+/* =========================================
+   KEYFRAMES
+========================================= */
+
+@keyframes footerFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .footer,
+  .footer-box,
+  .footer-bottom {
+    animation: none !important;
+  }
+
+  .footer-box,
+  .footer-box h2,
+  .footer-box h3,
+  .footer-box ul li a,
+  .footer-social a,
+  .footer-bottom {
+    transition: none !important;
+  }
+}

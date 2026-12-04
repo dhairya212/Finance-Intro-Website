@@ -179,3 +179,179 @@
   }
 
 }
+
+
+/* =========================================
+   CONTACT PAGE ANIMATIONS
+========================================= */
+
+/* HERO SECTION */
+
+.contact-hero span {
+  animation: contactFadeDown 0.8s ease both;
+}
+
+.contact-hero h1 {
+  animation: contactFadeUp 1s ease both;
+}
+
+.contact-hero p {
+  animation: contactFadeUp 1.2s ease both;
+}
+
+/* CONTACT INFORMATION */
+
+.contact-info {
+  animation: contactSlideLeft 1s ease both;
+}
+
+.contact-info h2 {
+  transition: color 0.3s ease;
+}
+
+.contact-info h2:hover {
+  color: #1685d4;
+}
+
+/* CONTACT ITEMS */
+
+.contact-item {
+  animation: contactFadeUp 0.8s ease both;
+  transition: transform 0.4s ease;
+}
+
+.contact-item:hover {
+  transform: translateX(8px);
+}
+
+/* CONTACT ICONS */
+
+.contact-icon {
+  transition: all 0.4s ease;
+}
+
+.contact-item:hover .contact-icon {
+  transform: scale(1.12) rotate(5deg);
+  background: #c8e4ff;
+  box-shadow: 0 8px 20px rgba(18, 52, 90, 0.12);
+}
+
+/* CONTACT FORM */
+
+.contact-form-box {
+  animation: contactSlideRight 1s ease both;
+  transition: transform 0.4s ease,
+              box-shadow 0.4s ease;
+}
+
+.contact-form-box:hover {
+  box-shadow: 0 15px 40px rgba(18, 52, 90, 0.12);
+}
+
+/* FORM INPUTS */
+
+.contact-form-box input,
+.contact-form-box textarea {
+  transition: border-color 0.3s ease,
+              box-shadow 0.3s ease,
+              transform 0.3s ease;
+}
+
+.contact-form-box input:focus,
+.contact-form-box textarea:focus {
+  transform: translateY(-2px);
+  border-color: #1676c5;
+  box-shadow: 0 5px 15px rgba(22, 118, 197, 0.15);
+}
+
+/* FORM BUTTON */
+
+.contact-form-box button {
+  transition: all 0.3s ease;
+}
+
+.contact-form-box button:hover {
+  transform: translateY(-4px);
+  background: #0b477f;
+  box-shadow: 0 8px 20px rgba(18, 52, 90, 0.2);
+}
+
+.contact-form-box button:active {
+  transform: scale(0.97);
+}
+
+/* =========================================
+   KEYFRAMES
+========================================= */
+
+@keyframes contactFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes contactFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes contactSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes contactSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-hero span,
+  .contact-hero h1,
+  .contact-hero p,
+  .contact-info,
+  .contact-item,
+  .contact-form-box {
+    animation: none !important;
+  }
+
+  .contact-item,
+  .contact-icon,
+  .contact-form-box,
+  .contact-form-box input,
+  .contact-form-box textarea,
+  .contact-form-box button {
+    transition: none !important;
+  }
+}

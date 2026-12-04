@@ -142,3 +142,153 @@
     padding: 16px;
   }
 }
+
+
+
+/* =========================================
+   FAQS PAGE ANIMATIONS
+========================================= */
+
+/* HERO SECTION */
+
+.faqs-hero h1 {
+  animation: faqFadeDown 0.8s ease both;
+}
+
+.faqs-hero p {
+  animation: faqFadeUp 1s ease both;
+}
+
+/* FAQ HEADING */
+
+.faqs-heading {
+  animation: faqFadeUp 0.9s ease both;
+}
+
+/* FAQ ITEMS */
+
+.faq-item {
+  animation: faqFadeUp 0.7s ease both;
+  transition: transform 0.4s ease,
+              box-shadow 0.4s ease,
+              border-color 0.4s ease;
+}
+
+.faq-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(18, 52, 90, 0.1);
+  border-color: #2563eb;
+}
+
+/* FAQ QUESTION */
+
+.faq-question {
+  transition: background 0.3s ease,
+              color 0.3s ease;
+}
+
+.faq-question:hover {
+  color: #2563eb;
+}
+
+/* FAQ ICON */
+
+.faq-icon {
+  display: inline-block;
+  transition: transform 0.4s ease;
+}
+
+.faq-question:hover .faq-icon {
+  transform: scale(1.2);
+}
+
+/* FAQ ANSWER */
+
+.faq-answer {
+  animation: faqAnswerReveal 0.4s ease both;
+}
+
+/* CONTACT SECTION */
+
+.faqs-contact h2 {
+  animation: faqFadeUp 0.8s ease both;
+}
+
+.faqs-contact p {
+  animation: faqFadeUp 1s ease both;
+}
+
+/* CONTACT BUTTON */
+
+.faqs-btn {
+  transition: all 0.3s ease;
+}
+
+.faqs-btn:hover {
+  background: #12336b;
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+}
+
+/* =========================================
+   KEYFRAMES
+========================================= */
+
+@keyframes faqFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes faqFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes faqAnswerReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .faqs-hero h1,
+  .faqs-hero p,
+  .faqs-heading,
+  .faq-item,
+  .faqs-contact h2,
+  .faqs-contact p,
+  .faq-answer {
+    animation: none !important;
+  }
+
+  .faq-item,
+  .faq-question,
+  .faq-icon,
+  .faqs-btn {
+    transition: none !important;
+  }
+}

@@ -485,3 +485,296 @@
   background-position: center;
   background-repeat: no-repeat;
 }
+
+/* =========================================
+   HOME PAGE ANIMATIONS
+========================================= */
+
+/* HERO SECTION */
+
+.hero-tag {
+  animation: homeFadeDown 0.8s ease both;
+}
+
+.hero-content h1 {
+  animation: homeFadeUp 0.9s ease both;
+}
+
+.hero-content p {
+  animation: homeFadeUp 1.1s ease both;
+}
+
+/* HERO BUTTONS */
+
+.hero-buttons {
+  animation: homeFadeUp 1.2s ease both;
+}
+
+.primary-btn,
+.secondary-btn {
+  transition: all 0.3s ease;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(18, 52, 90, 0.2);
+}
+
+/* TRUST SECTION */
+
+.hero-trust {
+  animation: homeFadeUp 1.3s ease both;
+}
+
+/* FINANCE CARD */
+
+.finance-card {
+  animation: homeSlideRight 1s ease both,
+             homeFloat 4s ease-in-out 1s infinite;
+  transition: box-shadow 0.4s ease;
+}
+
+.finance-card:hover {
+  box-shadow: 0 20px 50px rgba(18, 52, 90, 0.2);
+}
+
+/* FLOATING RUPEE ICON */
+
+.floating-icon {
+  animation: homeFloat 3s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+
+.floating-icon:hover {
+  transform: scale(1.15);
+}
+
+/* CHART BAR ANIMATION */
+
+.chart-bars div {
+  transform-origin: bottom;
+  animation: homeBarGrow 1.2s ease both;
+}
+
+.chart-bars div:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.chart-bars div:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.chart-bars div:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.chart-bars div:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.chart-bars div:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+.chart-bars div:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+.chart-bars div:nth-child(7) {
+  animation-delay: 0.7s;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading h2 {
+  animation: homeFadeUp 0.9s ease both;
+}
+
+.section-heading p {
+  animation: homeFadeUp 1.1s ease both;
+}
+
+/* ABOUT SECTION */
+
+.intro-section {
+  animation: homeFadeUp 0.9s ease both;
+}
+
+.learn-btn {
+  transition: all 0.3s ease;
+}
+
+.learn-btn:hover {
+  transform: translateX(6px);
+}
+
+/* SERVICE CARDS */
+
+.service-card {
+  animation: homeFadeUp 0.8s ease both;
+  transition: transform 0.4s ease,
+              box-shadow 0.4s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(18, 52, 90, 0.15);
+}
+
+.service-icon {
+  transition: transform 0.4s ease;
+}
+
+.service-card:hover .service-icon {
+  transform: scale(1.15) rotate(5deg);
+}
+
+/* WHY CHOOSE US SECTION */
+
+.why-content {
+  animation: homeSlideLeft 1s ease both;
+}
+
+.why-box {
+  animation: homeSlideRight 1s ease both;
+  transition: all 0.4s ease;
+}
+
+.why-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(18, 52, 90, 0.12);
+}
+
+.why-box-icon {
+  animation: homeFloat 3s ease-in-out infinite;
+}
+
+/* CTA SECTION */
+
+.cta-section h2 {
+  animation: homeFadeDown 0.8s ease both;
+}
+
+.cta-section p {
+  animation: homeFadeUp 1s ease both;
+}
+
+.cta-btn {
+  transition: all 0.3s ease;
+}
+
+.cta-btn:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+}
+
+/* =========================================
+   KEYFRAMES
+========================================= */
+
+@keyframes homeFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes homeFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes homeSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes homeSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes homeFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes homeBarGrow {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-tag,
+  .hero-content h1,
+  .hero-content p,
+  .hero-buttons,
+  .hero-trust,
+  .finance-card,
+  .floating-icon,
+  .chart-bars div,
+  .section-heading h2,
+  .section-heading p,
+  .intro-section,
+  .service-card,
+  .why-content,
+  .why-box,
+  .why-box-icon,
+  .cta-section h2,
+  .cta-section p {
+    animation: none !important;
+  }
+
+  .primary-btn,
+  .secondary-btn,
+  .finance-card,
+  .floating-icon,
+  .learn-btn,
+  .service-card,
+  .service-icon,
+  .why-box,
+  .cta-btn {
+    transition: none !important;
+  }
+}

@@ -133,3 +133,144 @@
     display: none;
   }
 }
+
+
+
+/* =========================================
+   HEADER ANIMATIONS
+========================================= */
+
+/* Header Slide Down Animation */
+.dharma-header {
+  animation: headerSlideDown 0.8s ease-out;
+}
+
+@keyframes headerSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Logo Animation */
+.dharma-logo {
+  animation: logoFadeIn 1s ease;
+}
+
+@keyframes logoFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Navigation Links Animation */
+.dharma-nav a {
+  animation: navFadeIn 0.8s ease backwards;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.dharma-nav a:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.dharma-nav a:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.dharma-nav a:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.dharma-nav a:nth-child(4) {
+  animation-delay: 0.5s;
+}
+
+.dharma-nav a:nth-child(5) {
+  animation-delay: 0.6s;
+}
+
+.dharma-nav a:nth-child(6) {
+  animation-delay: 0.7s;
+}
+
+.dharma-nav a:nth-child(7) {
+  animation-delay: 0.8s;
+}
+
+@keyframes navFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Navigation Hover Animation */
+.dharma-nav a:hover {
+  color: #2563eb;
+  transform: translateY(-3px);
+}
+
+/* Header Button Animation */
+.dharma-header-btn {
+  animation: buttonFadeIn 1s ease;
+  transition: all 0.3s ease;
+}
+
+@keyframes buttonFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Button Hover Animation */
+.dharma-header-btn:hover {
+  background: #2563eb;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+}
+
+/* Logo Hover Animation */
+.dharma-logo-img {
+  transition: transform 0.4s ease;
+}
+
+.dharma-logo:hover .dharma-logo-img {
+  transform: scale(1.06);
+}
+
+/* Accessibility: Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+  .dharma-header,
+  .dharma-logo,
+  .dharma-nav a,
+  .dharma-header-btn {
+    animation: none;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
