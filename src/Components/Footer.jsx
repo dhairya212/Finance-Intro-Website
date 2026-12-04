@@ -1,5 +1,17 @@
+
 import React from "react";
 import { Link } from "react-router-dom";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaMapMarkerAlt,
+  FaPhoneAlt,
+  FaEnvelope,
+  FaClock,
+  FaArrowRight,
+} from "react-icons/fa";
+
 import "../Css/Footer.css";
 
 function Footer() {
@@ -10,7 +22,9 @@ function Footer() {
 
         {/* Company Information */}
         <div className="footer-box">
-          <h2>Dharma <span>Fin Solution</span></h2>
+          <h2 className="footer-logo">
+            Dharma <span>Fin Solution</span>
+          </h2>
 
           <p>
             Your trusted destination for financial
@@ -18,10 +32,34 @@ function Footer() {
             and mutual fund information.
           </p>
 
+          {/* Social Media Icons */}
           <div className="footer-social">
-            <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">Facebook</a>
-            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
-            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a
+              href="https://www.facebook.com/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Facebook"
+            >
+              <FaFacebookF />
+            </a>
+
+            <a
+              href="https://www.instagram.com/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+            >
+              <FaInstagram />
+            </a>
+
+            <a
+              href="https://www.linkedin.com/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+            >
+              <FaLinkedinIn />
+            </a>
           </div>
         </div>
 
@@ -30,12 +68,41 @@ function Footer() {
           <h3>Quick Links</h3>
 
           <ul>
-            <li><Link to="/">Home</Link></li>
-            <li><Link to="/about">About Us</Link></li>
-            <li><Link to="/services">Services</Link></li>
-            <li><Link to="/whychooseus">Why Choose Us</Link></li>
-            <li><Link to="/blogs">Blogs</Link></li>
-            <li><Link to="/contact">Contact Us</Link></li>
+            <li>
+              <Link to="/">
+                <FaArrowRight /> Home
+              </Link>
+            </li>
+
+            <li>
+              <Link to="/about">
+                <FaArrowRight /> About Us
+              </Link>
+            </li>
+
+            <li>
+              <Link to="/services">
+                <FaArrowRight /> Services
+              </Link>
+            </li>
+
+            <li>
+              <Link to="/whychooseus">
+                <FaArrowRight /> Why Choose Us
+              </Link>
+            </li>
+
+            <li>
+              <Link to="/blogs">
+                <FaArrowRight /> Blogs
+              </Link>
+            </li>
+
+            <li>
+              <Link to="/contact">
+                <FaArrowRight /> Contact Us
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -44,10 +111,29 @@ function Footer() {
           <h3>Our Services</h3>
 
           <ul>
-            <li><Link to="/services">Financial Planning</Link></li>
-            <li><Link to="/services">Investment Advisory</Link></li>
-            <li><Link to="/services">Insurance Coverage</Link></li>
-            <li><Link to="/services">Mutual Funds</Link></li>
+            <li>
+              <Link to="/services">
+                <FaArrowRight /> Financial Planning
+              </Link>
+            </li>
+
+            <li>
+              <Link to="/services">
+                <FaArrowRight /> Investment Advisory
+              </Link>
+            </li>
+
+            <li>
+              <Link to="/services">
+                <FaArrowRight /> Insurance Coverage
+              </Link>
+            </li>
+
+            <li>
+              <Link to="/services">
+                <FaArrowRight /> Mutual Funds
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -55,10 +141,25 @@ function Footer() {
         <div className="footer-box">
           <h3>Contact Information</h3>
 
-          <p>📍 India</p>
-          <p>📞 Phone:-9429424019,7984384365</p>
-          <p>✉️ E-mail:-info@dharmafin.com</p>
-          <p>🕒 Monday - Saturday</p>
+          <p>
+            <FaMapMarkerAlt className="footer-icon" />
+            India
+          </p>
+
+          <p>
+            <FaPhoneAlt className="footer-icon" />
+            9429424019, 7984384365
+          </p>
+
+          <p>
+            <FaEnvelope className="footer-icon" />
+            info@dharmafin.com
+          </p>
+
+          <p>
+            <FaClock className="footer-icon" />
+            Monday - Saturday
+          </p>
         </div>
 
       </div>
@@ -66,7 +167,7 @@ function Footer() {
       {/* Footer Bottom */}
       <div className="footer-bottom">
         <p>
-          {new Date().getFullYear()} Dharma Fin Solution.
+          © {new Date().getFullYear()} Dharma Fin Solution.
           All Rights Reserved.
         </p>
 

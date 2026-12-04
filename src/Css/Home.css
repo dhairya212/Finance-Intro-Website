@@ -479,6 +479,9 @@
   }
 
 }
+
+/* HOME HERO BACKGROUND IMAGE */
+
 /* Background Image */
 .hero-section {
   background-image: url("/public/background.jpg");
@@ -486,6 +489,8 @@
   background-position: center;
   background-repeat: no-repeat;
 }
+
+
 
 /* =========================================
    HOME PAGE ANIMATIONS
@@ -778,4 +783,20 @@
   .cta-btn {
     transition: none !important;
   }
+}
+
+
+
+/* RESPONSIVE DESIGN FOR ALL DEVICES */
+
+@media (max-width: 1024px) {
+  /* Tablet and small laptop */
+}
+
+@media (max-width: 768px) {
+  /* Tablet and mobile */
+}
+
+@media (max-width: 480px) {
+  /* Small mobile devices */
 }
