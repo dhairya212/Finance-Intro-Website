@@ -1,3 +1,4 @@
+
 import React from "react";
 import { Link } from "react-router-dom";
 import "../Css/Services.css";
@@ -6,6 +7,7 @@ function Services() {
 
   const services = [
     {
+      id: "financial-planning",
       icon: "📋",
       title: "Financial Planning",
       description:
@@ -18,6 +20,7 @@ function Services() {
       ]
     },
     {
+      id: "investment-advisory",
       icon: "📊",
       title: "Investment Advisory",
       description:
@@ -30,6 +33,7 @@ function Services() {
       ]
     },
     {
+      id: "insurance-coverage",
       icon: "🛡️",
       title: "Insurance Coverage",
       description:
@@ -42,6 +46,7 @@ function Services() {
       ]
     },
     {
+      id: "mutual-funds",
       icon: "👥",
       title: "Mutual Funds",
       description:
@@ -130,9 +135,9 @@ function Services() {
 
         <div className="services-grid">
 
-          {services.map((service, index) => (
+          {services.map((service) => (
 
-            <div className="services-card" key={index}>
+            <div className="services-card" key={service.id}>
 
               <div className="services-icon">
                 {service.icon}
@@ -153,9 +158,25 @@ function Services() {
                 ))}
               </ul>
 
-              <Link to="/contact" className="service-contact-link">
-                Enquire Now →
-              </Link>
+              {/* SERVICE BUTTONS */}
+
+              <div className="services-card-buttons">
+
+                <Link
+                  to={`/services/${service.id}`}
+                  className="services-learn-btn"
+                >
+                  Learn More →
+                </Link>
+
+                <Link
+                  to={`/contact?service=${encodeURIComponent(service.title)}`}
+                  className="services-enquire-btn"
+                >
+                  Enquire Now →
+                </Link>
+
+              </div>
 
             </div>
 

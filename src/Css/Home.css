@@ -800,3 +800,120 @@
 @media (max-width: 480px) {
   /* Small mobile devices */
 }
+
+
+
+/* ==============================
+   SERVICE CARD
+============================== */
+
+.service-card {
+  display: block;
+  background: #ffffff;
+  padding: 30px 25px;
+  border-radius: 15px;
+  text-align: center;
+  text-decoration: none;
+  color: #102b4e;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+  transition: all 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(16, 43, 78, 0.15);
+}
+
+/* SERVICE ICON */
+
+.service-icon {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+/* SERVICE TITLE */
+
+.service-card h3 {
+  color: #6a8cb7;
+  margin-bottom: 12px;
+}
+
+/* SERVICE DESCRIPTION */
+
+.service-card p {
+  color: #666666;
+  line-height: 1.7;
+}
+
+/* BUTTON CONTAINER */
+
+.service-card-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+/* LEARN MORE BUTTON */
+
+.service-learn-btn {
+  display: inline-block;
+  padding: 11px 18px;
+  background: #102b4e;
+  color: #ffffff !important;
+  text-decoration: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.service-learn-btn:hover {
+  background: #1685d4;
+  color: #ffffff !important;
+}
+
+
+/* ENQUIRE NOW BUTTON */
+
+.service-enquire-btn {
+  display: inline-block;
+  padding: 11px 18px;
+  background: #1685d4;
+  color: #ffffff !important;
+  text-decoration: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.service-enquire-btn:hover {
+  background: #102b4e;
+  color: #ffffff !important;
+}
+/* BUTTON ACCESSIBILITY */
+
+.service-learn-btn:focus-visible,
+.service-enquire-btn:focus-visible {
+  outline: 3px solid #1685d4;
+  outline-offset: 4px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 480px) {
+
+  .service-card-buttons {
+    flex-direction: column;
+  }
+
+  .service-learn-btn,
+  .service-enquire-btn {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+}

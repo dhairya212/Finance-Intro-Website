@@ -10,6 +10,9 @@ import {
 // STEP 2: Import Header and Footer
 import Header from "./Components/Header";
 import Footer from "./Components/Footer";
+import Servicedetails from "./Components/Servicedetails";
+import ScrollToTop from "./Components/ScrollToTop";
+
 
 
 // STEP 4: Import all website pages
@@ -32,7 +35,8 @@ function App() {
     // STEP 7: Start BrowserRouter
     <BrowserRouter>
 
-
+{/* Automatically scroll to top when changing pages */}
+      <ScrollToTop />
       {/* STEP 9: Main website container */}
       <div className="app-container">
 
@@ -53,7 +57,12 @@ function App() {
 
             {/* Services Page */}
             <Route path="/services" element={<Services />} />
-            <Route path="/whychooseus" element={<WhyChooseUs />} />
+            {/* Service Details Page */}
+            <Route
+          path="/services/:serviceId"
+          element={<Servicedetails />}
+         />
+         <Route path="/whychooseus" element={<WhyChooseUs />} />
             <Route path="/contact" element={<Contact />} />
 
             {/* Blogs Page */}

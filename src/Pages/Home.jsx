@@ -1,35 +1,10 @@
+
 import React from "react";
 import { Link } from "react-router-dom";
 import "../Css/Home.css";
+import services from "../Data/Servicesdata";
 
 function Home() {
-
-  const services = [
-    {
-      icon: "📋",
-      title: "Financial Planning",
-      description:
-        "Plan your finances and achieve your future financial goals."
-    },
-    {
-      icon: "📊",
-      title: "Investment Advisory",
-      description:
-        "Get guidance to make informed investment decisions."
-    },
-    {
-      icon: "🛡️",
-      title: "Insurance Coverage",
-      description:
-        "Protect yourself and your family with suitable insurance."
-    },
-    {
-      icon: "👥",
-      title: "Mutual Funds",
-      description:
-        "Explore mutual fund options for long-term wealth creation."
-    }
-  ];
 
   const benefits = [
     "Professional financial guidance",
@@ -41,11 +16,11 @@ function Home() {
   return (
     <div className="home-container">
 
-      {/* Hero Section */}
+      {/* HERO SECTION */}
+
       <section className="hero-section">
 
         <div className="hero-content">
-
 
           <span className="hero-tag">
             YOUR FINANCIAL FUTURE STARTS HERE
@@ -119,15 +94,16 @@ function Home() {
 
       </section>
 
-      {/* Introduction Section */}
+
+      {/* INTRODUCTION SECTION */}
+
       <section className="intro-section">
 
         <div className="section-heading">
+
           <span>ABOUT OUR COMPANY</span>
 
-          <h2>
-            Welcome to Dharma Fin Solution
-          </h2>
+          <h2>Welcome to Dharma Fin Solution</h2>
 
           <p>
             Your trusted destination for understanding
@@ -135,6 +111,7 @@ function Home() {
             We aim to make financial knowledge easier
             and more accessible.
           </p>
+
         </div>
 
         <Link to="/about" className="learn-btn">
@@ -143,10 +120,13 @@ function Home() {
 
       </section>
 
-      {/* Services Section */}
+
+      {/* SERVICES SECTION */}
+
       <section className="services-section">
 
         <div className="section-heading">
+
           <span>OUR SERVICES</span>
 
           <h2>What We Do</h2>
@@ -155,12 +135,14 @@ function Home() {
             Explore our financial services designed to
             support your financial journey.
           </p>
+
         </div>
 
         <div className="services-grid">
 
-          {services.map((service, index) => (
-            <div className="service-card" key={index}>
+          {services.map((service) => (
+
+            <div className="service-card" key={service.id}>
 
               <div className="service-icon">
                 {service.icon}
@@ -170,27 +152,42 @@ function Home() {
 
               <p>{service.description}</p>
 
-              <Link to="/services">
-                Learn More →
-              </Link>
+              <div className="service-card-buttons">
+
+                <Link
+                  to={`/services/${service.id}`}
+                  className="service-learn-btn"
+                >
+                  Learn More →
+                </Link>
+
+                <Link
+                  to={`/contact?service=${encodeURIComponent(service.title)}`}
+                  className="service-enquire-btn"
+                >
+                  Enquire Now
+                </Link>
+
+              </div>
 
             </div>
+
           ))}
 
         </div>
 
       </section>
 
-      {/* Why Choose Us Section */}
+
+      {/* WHY CHOOSE US SECTION */}
+
       <section className="why-section">
 
         <div className="why-content">
 
           <span>WHY CHOOSE US</span>
 
-          <h2>
-            Your Goals Matter to Us
-          </h2>
+          <h2>Your Goals Matter to Us</h2>
 
           <p>
             We believe that understanding your financial
@@ -199,11 +196,15 @@ function Home() {
           </p>
 
           <ul>
+
             {benefits.map((benefit, index) => (
+
               <li key={index}>
                 <span>✓</span> {benefit}
               </li>
+
             ))}
+
           </ul>
 
           <Link to="/whychooseus" className="primary-btn">
@@ -213,17 +214,23 @@ function Home() {
         </div>
 
         <div className="why-box">
+
           <div className="why-box-icon">💼</div>
+
           <h3>Plan Today</h3>
+
           <p>
             Take thoughtful steps towards tomorrow's
             financial goals.
           </p>
+
         </div>
 
       </section>
 
-      {/* Call To Action */}
+
+      {/* CALL TO ACTION */}
+
       <section className="cta-section">
 
         <h2>Ready to Plan Your Financial Future?</h2>

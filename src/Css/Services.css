@@ -624,3 +624,71 @@
 @media (max-width: 480px) {
   /* Small mobile devices */
 }
+
+
+
+/* SERVICE BUTTON CONTAINER */
+
+.services-card-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+/* LEARN MORE BUTTON */
+
+.services-learn-btn {
+  display: inline-block;
+  padding: 11px 18px;
+  background: #102b4e;
+  color: #ffffff !important;
+  text-decoration: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.services-learn-btn:hover {
+  background: #1685d4;
+  color: #ffffff !important;
+}
+
+/* ENQUIRE NOW BUTTON */
+
+.services-enquire-btn {
+  display: inline-block;
+  padding: 11px 18px;
+  background: #1685d4;
+  color: #ffffff !important;
+  text-decoration: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.services-enquire-btn:hover {
+  background: #102b4e;
+  color: #ffffff !important;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 480px) {
+
+  .services-card-buttons {
+    flex-direction: column;
+  }
+
+  .services-learn-btn,
+  .services-enquire-btn {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+}
