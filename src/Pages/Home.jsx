@@ -46,6 +46,9 @@ function Home() {
             <Link to="/contact" className="secondary-btn">
               Contact Us
             </Link>
+            <Link to="/emi-calculator" className="secondary-btn">
+    EMI Calculator
+  </Link>
           </div>
 
           <div className="hero-trust">

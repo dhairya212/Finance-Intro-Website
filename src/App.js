@@ -15,6 +15,7 @@ import ScrollToTop from "./Components/ScrollToTop";
 
 
 
+
 // STEP 4: Import all website pages
 import Home from "./Pages/Home";
 import About from "./Pages/About";
@@ -23,6 +24,7 @@ import WhyChooseUs from "./Pages/Whychooseus";
 import Contact from "./Pages/Contact";
 import Blogs from "./Pages/Blogs";
 import Faqs from "./Pages/Faqs";
+import EMICalculatorPage from "./Pages/EMICalculatorPage";
 import Cta from "./Pages/Cta";
 
 // STEP 5: Import App CSS
@@ -62,6 +64,10 @@ function App() {
           path="/services/:serviceId"
           element={<Servicedetails />}
          />
+
+            {/* EMI Calculator Page */} 
+            <Route path="/emi-calculator" element={<EMICalculatorPage />} />
+         
          <Route path="/whychooseus" element={<WhyChooseUs />} />
             <Route path="/contact" element={<Contact />} />
 

@@ -59,6 +59,8 @@ function Header() {
           <Link to="/contact" onClick={closeMenu}>
             Contact Us
           </Link>
+<Link to="/emi-calculator">   EMI Calculator  </Link>
+          
 
           {/* Mobile Get Started Button */}
           <Link
