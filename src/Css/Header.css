@@ -45,6 +45,7 @@
 /* Logo Hover Effect */
 .dharma-logo:hover .dharma-logo-img {
   transform: scale(1.03);
+  
 }
 
 /* Tablet Responsive Logo */
