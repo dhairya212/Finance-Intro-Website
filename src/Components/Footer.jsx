@@ -1,6 +1,6 @@
-
 import React from "react";
 import { Link } from "react-router-dom";
+
 import {
   FaFacebookF,
   FaInstagram,
@@ -10,6 +10,7 @@ import {
   FaEnvelope,
   FaClock,
   FaArrowRight,
+  FaCalculator,
 } from "react-icons/fa";
 
 import "../Css/Footer.css";
@@ -32,32 +33,23 @@ function Footer() {
             and mutual fund information.
           </p>
 
-          {/* Social Media Icons */}
+          {/* Social Media */}
           <div className="footer-social">
-            <a
-              href="https://www.facebook.com/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Facebook"
-            >
+            <a href="https://www.facebook.com/"
+              target="_blank" rel="noreferrer"
+              aria-label="Facebook">
               <FaFacebookF />
             </a>
 
-            <a
-              href="https://www.instagram.com/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Instagram"
-            >
+            <a href="https://www.instagram.com/"
+              target="_blank" rel="noreferrer"
+              aria-label="Instagram">
               <FaInstagram />
             </a>
 
-            <a
-              href="https://www.linkedin.com/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-            >
+            <a href="https://www.linkedin.com/"
+              target="_blank" rel="noreferrer"
+              aria-label="LinkedIn">
               <FaLinkedinIn />
             </a>
           </div>
@@ -68,41 +60,20 @@ function Footer() {
           <h3>Quick Links</h3>
 
           <ul>
+            <li><Link to="/"><FaArrowRight /> Home</Link></li>
+            <li><Link to="/about"><FaArrowRight /> About Us</Link></li>
+            <li><Link to="/services"><FaArrowRight /> Services</Link></li>
+            <li><Link to="/whychooseus"><FaArrowRight /> Why Choose Us</Link></li>
+            <li><Link to="/blogs"><FaArrowRight /> Blogs</Link></li>
+
+            {/* EMI Calculator Link */}
             <li>
-              <Link to="/">
-                <FaArrowRight /> Home
+              <Link to="/emi-calculator">
+                <FaCalculator /> EMI Calculator
               </Link>
             </li>
 
-            <li>
-              <Link to="/about">
-                <FaArrowRight /> About Us
-              </Link>
-            </li>
-
-            <li>
-              <Link to="/services">
-                <FaArrowRight /> Services
-              </Link>
-            </li>
-
-            <li>
-              <Link to="/whychooseus">
-                <FaArrowRight /> Why Choose Us
-              </Link>
-            </li>
-
-            <li>
-              <Link to="/blogs">
-                <FaArrowRight /> Blogs
-              </Link>
-            </li>
-
-            <li>
-              <Link to="/contact">
-                <FaArrowRight /> Contact Us
-              </Link>
-            </li>
+            <li><Link to="/contact"><FaArrowRight /> Contact Us</Link></li>
           </ul>
         </div>
 
@@ -111,29 +82,10 @@ function Footer() {
           <h3>Our Services</h3>
 
           <ul>
-            <li>
-              <Link to="/services">
-                <FaArrowRight /> Financial Planning
-              </Link>
-            </li>
-
-            <li>
-              <Link to="/services">
-                <FaArrowRight /> Investment Advisory
-              </Link>
-            </li>
-
-            <li>
-              <Link to="/services">
-                <FaArrowRight /> Insurance Coverage
-              </Link>
-            </li>
-
-            <li>
-              <Link to="/services">
-                <FaArrowRight /> Mutual Funds
-              </Link>
-            </li>
+            <li><Link to="/services"><FaArrowRight /> Financial Planning</Link></li>
+            <li><Link to="/services"><FaArrowRight /> Investment Advisory</Link></li>
+            <li><Link to="/services"><FaArrowRight /> Insurance Coverage</Link></li>
+            <li><Link to="/services"><FaArrowRight /> Mutual Funds</Link></li>
           </ul>
         </div>
 
