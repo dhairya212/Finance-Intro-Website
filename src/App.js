@@ -1,3 +1,4 @@
+
 import React from "react";
 
 // STEP 1: Import React Router
@@ -13,42 +14,38 @@ import Footer from "./Components/Footer";
 import Servicedetails from "./Components/Servicedetails";
 import ScrollToTop from "./Components/ScrollToTop";
 
-
-
-
-// STEP 4: Import all website pages
+// STEP 3: Import Website Pages
 import Home from "./Pages/Home";
 import About from "./Pages/About";
 import Services from "./Pages/Services";
 import WhyChooseUs from "./Pages/Whychooseus";
 import Contact from "./Pages/Contact";
 import Blogs from "./Pages/Blogs";
+import BlogDetails from "./Pages/BlogDetails";
 import Faqs from "./Pages/Faqs";
 import EMICalculatorPage from "./Pages/EMICalculatorPage";
-import Cta from "./Pages/Cta";
 
-// STEP 5: Import App CSS
+// STEP 4: Import App CSS
 import "./App.css";
 
-// STEP 6: Create App component
+// STEP 5: Create App Component
 function App() {
   return (
-
-    // STEP 7: Start BrowserRouter
     <BrowserRouter>
 
-{/* Automatically scroll to top when changing pages */}
+      {/* Automatically scroll to top when changing pages */}
       <ScrollToTop />
-      {/* STEP 9: Main website container */}
+
+      {/* Main Website Container */}
       <div className="app-container">
 
-        {/* STEP 10: Website Header */}
+        {/* Website Header */}
         <Header />
 
-        {/* STEP 11: Main page content */}
+        {/* Main Page Content */}
         <main className="main-content">
 
-          {/* STEP 12: Website routes */}
+          {/* Website Routes */}
           <Routes>
 
             {/* Home Page */}
@@ -59,32 +56,46 @@ function App() {
 
             {/* Services Page */}
             <Route path="/services" element={<Services />} />
+
             {/* Service Details Page */}
             <Route
-          path="/services/:serviceId"
-          element={<Servicedetails />}
-         />
+              path="/services/:serviceId"
+              element={<Servicedetails />}
+            />
 
-            {/* EMI Calculator Page */} 
-            <Route path="/emi-calculator" element={<EMICalculatorPage />} />
-         
-         <Route path="/whychooseus" element={<WhyChooseUs />} />
+            {/* EMI Calculator Page */}
+            <Route
+              path="/emi-calculator"
+              element={<EMICalculatorPage />}
+            />
+
+            {/* Why Choose Us Page */}
+            <Route
+              path="/whychooseus"
+              element={<WhyChooseUs />}
+            />
+
+            {/* Contact Page */}
             <Route path="/contact" element={<Contact />} />
 
             {/* Blogs Page */}
             <Route path="/blogs" element={<Blogs />} />
 
+            {/* Individual Blog Details Page */}
+            <Route
+              path="/Blogs/:id"
+              element={<BlogDetails />}
+            />
+
             {/* FAQs Page */}
             <Route path="/faqs" element={<Faqs />} />
 
-            {/* CTA Page */}
-            <Route path="/cta" element={<Cta />} />
-
+            
           </Routes>
 
         </main>
 
-        {/* STEP 13: Website Footer */}
+        {/* Website Footer */}
         <Footer />
 
       </div>
@@ -93,5 +104,5 @@ function App() {
   );
 }
 
-// STEP 14: Export App
+// STEP 6: Export App
 export default App;
