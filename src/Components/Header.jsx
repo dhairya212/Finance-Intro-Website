@@ -2,19 +2,33 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "../Css/Header.css";
+import Login from "./Login";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showLogin, setShowLogin] = useState(false);
 
+  // Close mobile navigation
   const closeMenu = () => {
     setMenuOpen(false);
+  };
+
+  // Open login popup
+  const openLogin = () => {
+    setMenuOpen(false);
+    setShowLogin(true);
+  };
+
+  // Close login popup
+  const closeLogin = () => {
+    setShowLogin(false);
   };
 
   return (
     <header className="dharma-header">
       <div className="dharma-header-container">
 
-        {/* Logo */}
+        {/* LOGO */}
         <Link
           to="/"
           className="dharma-logo"
@@ -27,13 +41,17 @@ function Header() {
           />
         </Link>
 
-        {/* Mobile Menu Toggle */}
+        {/* MOBILE MENU TOGGLE */}
         <button
           className={`dharma-menu-toggle ${
             menuOpen ? "active" : ""
           }`}
           type="button"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={
+            menuOpen
+              ? "Close navigation menu"
+              : "Open navigation menu"
+          }
           aria-expanded={menuOpen}
           aria-controls="dharma-navigation"
           onClick={() => setMenuOpen(!menuOpen)}
@@ -43,26 +61,55 @@ function Header() {
           <span></span>
         </button>
 
-        {/* Navigation */}
+        {/* NAVIGATION */}
         <nav
           id="dharma-navigation"
-          className={`dharma-nav ${menuOpen ? "open" : ""}`}
+          className={`dharma-nav ${
+            menuOpen ? "open" : ""
+          }`}
         >
-          <Link to="/" onClick={closeMenu}>Home</Link>
-          <Link to="/about" onClick={closeMenu}>About</Link>
-          <Link to="/services" onClick={closeMenu}>Services</Link>
+          <Link to="/" onClick={closeMenu}>
+            Home
+          </Link>
+
+          <Link to="/about" onClick={closeMenu}>
+            About
+          </Link>
+
+          <Link to="/services" onClick={closeMenu}>
+            Services
+          </Link>
+
           <Link to="/whychooseus" onClick={closeMenu}>
             Why Choose Us
           </Link>
-          <Link to="/blogs" onClick={closeMenu}>Blogs</Link>
-          <Link to="/faqs" onClick={closeMenu}>FAQs</Link>
+
+          <Link to="/blogs" onClick={closeMenu}>
+            Blogs
+          </Link>
+
+          <Link to="/faqs" onClick={closeMenu}>
+            FAQs
+          </Link>
+
           <Link to="/contact" onClick={closeMenu}>
             Contact Us
           </Link>
-<Link to="/emi-calculator">   EMI Calculator  </Link>
-          
 
-          {/* Mobile Get Started Button */}
+          <Link to="/emi-calculator" onClick={closeMenu}>
+            EMI Calculator
+          </Link>
+
+          {/* MOBILE LOGIN BUTTON */}
+          <button
+            type="button"
+            className="dharma-login-btn mobile-login-btn"
+            onClick={openLogin}
+          >
+            Login
+          </button>
+
+          {/* MOBILE GET STARTED BUTTON */}
           <Link
             to="/contact"
             className="dharma-header-btn mobile-header-btn"
@@ -72,7 +119,16 @@ function Header() {
           </Link>
         </nav>
 
-        {/* Desktop Get Started Button */}
+        {/* DESKTOP LOGIN BUTTON */}
+        <button
+          type="button"
+          className="dharma-login-btn desktop-login-btn"
+          onClick={openLogin}
+        >
+          Login
+        </button>
+
+        {/* DESKTOP GET STARTED BUTTON */}
         <Link
           to="/contact"
           className="dharma-header-btn desktop-header-btn"
@@ -81,6 +137,13 @@ function Header() {
         </Link>
 
       </div>
+
+      {/* LOGIN POPUP */}
+      <Login
+        isOpen={showLogin}
+        onClose={closeLogin}
+      />
+
     </header>
   );
 }

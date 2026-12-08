@@ -362,3 +362,55 @@
     transition: none !important;
   }
 }
+
+
+
+
+
+
+
+/* LOGIN BUTTON */
+
+.dharma-login-btn {
+  background: #ffffff;
+  color: #102b60;
+  border: 2px solid #102b60;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.dharma-login-btn:hover {
+  background: #102b60;
+  color: #ffffff;
+}
+
+/* DESKTOP LOGIN */
+
+.desktop-login-btn {
+  display: inline-block;
+}
+
+/* MOBILE LOGIN */
+
+.mobile-login-btn {
+  display: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 992px) {
+  .desktop-login-btn {
+    display: none;
+  }
+
+  .mobile-login-btn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+  }
+}
