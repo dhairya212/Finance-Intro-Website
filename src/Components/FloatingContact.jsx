@@ -1,13 +1,9 @@
-
-import React from "react";
+import React, { useState } from "react";
 import "../Css/FloatingContact.css";
 
 function FloatingContact() {
 
-  const phoneNumbers = [
-    "7984384365",
-    "9429424019"
-  ];
+  const [showWhatsappOptions, setShowWhatsappOptions] = useState(false);
 
   const whatsappNumbers = [
     "7984384365",
@@ -22,6 +18,11 @@ function FloatingContact() {
     });
   };
 
+  // Toggle WhatsApp Popup
+  const toggleWhatsappOptions = () => {
+    setShowWhatsappOptions(!showWhatsappOptions);
+  };
+
   return (
     <div className="floating-contact">
 
@@ -30,6 +31,7 @@ function FloatingContact() {
         className="floating-btn back-to-top"
         onClick={scrollToTop}
         title="Back to Top"
+        aria-label="Back to Top"
       >
         <svg
           viewBox="0 0 24 24"
@@ -46,50 +48,15 @@ function FloatingContact() {
         </svg>
       </button>
 
-      {/* CALL BUTTON WITH TWO NUMBERS */}
-      <div className="floating-item">
-
-        <button
-          className="floating-btn call-btn"
-          title="Call Us"
-          aria-label="Choose a phone number"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            width="30"
-            height="30"
-            fill="currentColor"
-          >
-            <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24
-            c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1
-            1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011
-            1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24
-            1.01l-2.21 2.2z" />
-          </svg>
-        </button>
-
-        <div className="contact-options">
-          <p>Call Us</p>
-
-          {phoneNumbers.map((number) => (
-            <a
-              key={number}
-              href={`tel:${number}`}
-            >
-              {number}
-            </a>
-          ))}
-        </div>
-
-      </div>
-
-      {/* WHATSAPP BUTTON WITH TWO NUMBERS */}
+      {/* WHATSAPP BUTTON */}
       <div className="floating-item">
 
         <button
           className="floating-btn whatsapp-btn"
+          onClick={toggleWhatsappOptions}
           title="WhatsApp Us"
           aria-label="Choose a WhatsApp number"
+          aria-expanded={showWhatsappOptions}
         >
           <svg
             viewBox="0 0 24 24"
@@ -133,20 +100,23 @@ function FloatingContact() {
           </svg>
         </button>
 
-        <div className="contact-options">
-          <p>WhatsApp Us</p>
+        {/* WHATSAPP POPUP */}
+        {showWhatsappOptions && (
+          <div className="contact-options">
+            <p>WhatsApp Us</p>
 
-          {whatsappNumbers.map((number) => (
-            <a
-              key={number}
-              href={`https://wa.me/91${number}?text=Hello%20Dharma%20Fin%20Solution`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {number}
-            </a>
-          ))}
-        </div>
+            {whatsappNumbers.map((number) => (
+              <a
+                key={number}
+                href={`https://wa.me/91${number}?text=Hello%20Dharma%20Fin%20Solution`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {number}
+              </a>
+            ))}
+          </div>
+        )}
 
       </div>
 

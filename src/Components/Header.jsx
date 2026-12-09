@@ -1,27 +1,13 @@
-
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "../Css/Header.css";
-import Login from "./Login";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [showLogin, setShowLogin] = useState(false);
 
   // Close mobile navigation
   const closeMenu = () => {
     setMenuOpen(false);
-  };
-
-  // Open login popup
-  const openLogin = () => {
-    setMenuOpen(false);
-    setShowLogin(true);
-  };
-
-  // Close login popup
-  const closeLogin = () => {
-    setShowLogin(false);
   };
 
   return (
@@ -96,15 +82,6 @@ function Header() {
             EMI Calculator
           </Link>
 
-          {/* MOBILE LOGIN BUTTON */}
-          <button
-            type="button"
-            className="dharma-login-btn mobile-login-btn"
-            onClick={openLogin}
-          >
-            Login
-          </button>
-
           {/* MOBILE GET STARTED BUTTON */}
           <Link
             to="/contact"
@@ -115,15 +92,6 @@ function Header() {
           </Link>
         </nav>
 
-        {/* DESKTOP LOGIN BUTTON */}
-        <button
-          type="button"
-          className="dharma-login-btn desktop-login-btn"
-          onClick={openLogin}
-        >
-          Login
-        </button>
-
         {/* DESKTOP GET STARTED BUTTON */}
         <Link
           to="/contact"
@@ -133,13 +101,6 @@ function Header() {
         </Link>
 
       </div>
-
-      {/* LOGIN POPUP */}
-      <Login
-        isOpen={showLogin}
-        onClose={closeLogin}
-      />
-
     </header>
   );
 }
