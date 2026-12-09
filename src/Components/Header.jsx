@@ -92,10 +92,6 @@ function Header() {
             FAQs
           </Link>
 
-          <Link to="/contact" onClick={closeMenu}>
-            Contact Us
-          </Link>
-
           <Link to="/emi-calculator" onClick={closeMenu}>
             EMI Calculator
           </Link>

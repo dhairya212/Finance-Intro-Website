@@ -1,4 +1,6 @@
+
 import React, { useState } from "react";
+import emailjs from "@emailjs/browser";
 import "../Css/Contact.css";
 
 function Contact() {
@@ -7,10 +9,20 @@ function Contact() {
     name: "",
     email: "",
     phone: "",
-    subject: "",
+    service: "",
     message: ""
   });
 
+  const [loading, setLoading] = useState(false);
+  const [statusMessage, setStatusMessage] = useState("");
+  const [statusType, setStatusType] = useState("");
+
+  // EmailJS Configuration
+  const SERVICE_ID = "service_qab86ep";
+  const TEMPLATE_ID = "template_bc4fe2q";
+  const PUBLIC_KEY = "I6kCugVyEOQ74HWjR";
+
+  // Handle Input Changes
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -18,18 +30,62 @@ function Contact() {
     });
   };
 
-  const handleSubmit = (e) => {
+  // Send Message to Gmail
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    alert("Thank you for contacting Dharma Fin Solution!");
+    setLoading(true);
+    setStatusMessage("");
+    setStatusType("");
 
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      subject: "",
-      message: ""
-    });
+    // EmailJS Template Parameters
+    const templateParams = {
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      title: formData.service,
+      service: formData.service,
+      message: formData.message,
+      time: new Date().toLocaleString("en-IN")
+    };
+
+    try {
+      const response = await emailjs.send(
+        SERVICE_ID,
+        TEMPLATE_ID,
+        templateParams,
+        PUBLIC_KEY
+      );
+
+      if (response.status === 200) {
+        setStatusType("success");
+
+        setStatusMessage(
+          "Thank you! Your message has been sent successfully."
+        );
+
+        // Reset Form
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          service: "",
+          message: ""
+        });
+      }
+
+    } catch (error) {
+      console.error("EmailJS Error:", error);
+
+      setStatusType("error");
+
+      setStatusMessage(
+        "Message could not be sent. Please try again later."
+      );
+
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -67,6 +123,7 @@ function Contact() {
 
           <div className="contact-item">
             <div className="contact-icon">📍</div>
+
             <div>
               <h3>Our Location</h3>
               <p>Vadodara, Gujarat, India</p>
@@ -75,14 +132,16 @@ function Contact() {
 
           <div className="contact-item">
             <div className="contact-icon">📧</div>
+
             <div>
               <h3>Email Address</h3>
-              <p>info@dharmafin.com</p>
+              <p>dharmafinsolution@gmail.com</p>
             </div>
           </div>
 
           <div className="contact-item">
             <div className="contact-icon">📞</div>
+
             <div>
               <h3>Phone Number</h3>
               <p>+91 9429424019, +91 9825098250</p>
@@ -91,6 +150,7 @@ function Contact() {
 
           <div className="contact-item">
             <div className="contact-icon">🕒</div>
+
             <div>
               <h3>Working Hours</h3>
               <p>Monday - Saturday</p>
@@ -112,7 +172,10 @@ function Contact() {
 
           <form onSubmit={handleSubmit}>
 
+            {/* NAME */}
+
             <label>Your Name</label>
+
             <input
               type="text"
               name="name"
@@ -122,7 +185,10 @@ function Contact() {
               required
             />
 
+            {/* EMAIL */}
+
             <label>Email Address</label>
+
             <input
               type="email"
               name="email"
@@ -132,7 +198,10 @@ function Contact() {
               required
             />
 
+            {/* PHONE */}
+
             <label>Phone Number</label>
+
             <input
               type="tel"
               name="phone"
@@ -142,17 +211,40 @@ function Contact() {
               required
             />
 
-            <label>Subject</label>
-            <input
-              type="text"
-              name="subject"
-              placeholder="Enter subject"
-              value={formData.subject}
+            {/* SERVICES DROPDOWN */}
+
+            <label>Select Service</label>
+
+            <select
+              name="service"
+              value={formData.service}
               onChange={handleChange}
               required
-            />
+            >
+              <option value="">Choose a Service</option>
+
+              <option value="Financial Planning">
+                Financial Planning
+              </option>
+
+              <option value="Investment Advisory">
+                Investment Advisory
+              </option>
+
+              <option value="Insurance Coverage">
+                Insurance Coverage
+              </option>
+
+              <option value="Mutual Funds">
+                Mutual Funds
+              </option>
+
+            </select>
+
+            {/* MESSAGE */}
 
             <label>Your Message</label>
+
             <textarea
               name="message"
               placeholder="Write your message here..."
@@ -162,8 +254,23 @@ function Contact() {
               required
             />
 
-            <button type="submit">
-              Send Message →
+            {/* SUCCESS OR ERROR MESSAGE */}
+
+            {statusMessage && (
+              <div className={`contact-status ${statusType}`}>
+                {statusMessage}
+              </div>
+            )}
+
+            {/* SEND BUTTON */}
+
+            <button
+              type="submit"
+              disabled={loading}
+            >
+              {loading
+                ? "Sending Message..."
+                : "Send Message →"}
             </button>
 
           </form>
