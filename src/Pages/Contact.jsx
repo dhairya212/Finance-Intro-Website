@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import emailjs from "@emailjs/browser";
 import "../Css/Contact.css";
@@ -22,6 +21,10 @@ function Contact() {
   const TEMPLATE_ID = "template_bc4fe2q";
   const PUBLIC_KEY = "I6kCugVyEOQ74HWjR";
 
+  // PHP API URL
+  const API_URL =
+    "http://localhost/finance_backend/contact.php";
+
   // Handle Input Changes
   const handleChange = (e) => {
     setFormData({
@@ -30,7 +33,7 @@ function Contact() {
     });
   };
 
-  // Send Message to Gmail
+  // Handle Form Submit
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -50,21 +53,41 @@ function Contact() {
     };
 
     try {
-      const response = await emailjs.send(
+
+      // STEP 1: Save Data in MySQL Database
+      const databaseResponse = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(formData)
+      });
+
+      const databaseResult = await databaseResponse.json();
+
+      if (!databaseResponse.ok || !databaseResult.success) {
+        throw new Error(
+          databaseResult.message || "Database save failed"
+        );
+      }
+
+      // STEP 2: Send Message to Gmail using EmailJS
+      const emailResponse = await emailjs.send(
         SERVICE_ID,
         TEMPLATE_ID,
         templateParams,
         PUBLIC_KEY
       );
 
-      if (response.status === 200) {
+      if (emailResponse.status === 200) {
+
         setStatusType("success");
 
         setStatusMessage(
-          "Thank you! Your message has been sent successfully."
+          "Thank you! Your message has been saved and sent successfully."
         );
 
-        // Reset Form
+        // STEP 3: Reset Form
         setFormData({
           name: "",
           email: "",
@@ -72,19 +95,23 @@ function Contact() {
           service: "",
           message: ""
         });
+
       }
 
     } catch (error) {
-      console.error("EmailJS Error:", error);
+
+      console.error("Contact Form Error:", error);
 
       setStatusType("error");
 
       setStatusMessage(
-        "Message could not be sent. Please try again later."
+        "Message could not be processed. Please try again later."
       );
 
     } finally {
+
       setLoading(false);
+
     }
   };
 
@@ -92,7 +119,6 @@ function Contact() {
     <div className="contact-container">
 
       {/* HERO SECTION */}
-
       <section className="contact-hero">
 
         <span>GET IN TOUCH</span>
@@ -107,11 +133,9 @@ function Contact() {
       </section>
 
       {/* CONTACT SECTION */}
-
       <section className="contact-section">
 
         {/* CONTACT INFORMATION */}
-
         <div className="contact-info">
 
           <h2>Let's Connect</h2>
@@ -160,7 +184,6 @@ function Contact() {
         </div>
 
         {/* CONTACT FORM */}
-
         <div className="contact-form-box">
 
           <h2>Send Us a Message</h2>
@@ -173,7 +196,6 @@ function Contact() {
           <form onSubmit={handleSubmit}>
 
             {/* NAME */}
-
             <label>Your Name</label>
 
             <input
@@ -186,7 +208,6 @@ function Contact() {
             />
 
             {/* EMAIL */}
-
             <label>Email Address</label>
 
             <input
@@ -199,7 +220,6 @@ function Contact() {
             />
 
             {/* PHONE */}
-
             <label>Phone Number</label>
 
             <input
@@ -211,8 +231,7 @@ function Contact() {
               required
             />
 
-            {/* SERVICES DROPDOWN */}
-
+            {/* SERVICE DROPDOWN */}
             <label>Select Service</label>
 
             <select
@@ -221,6 +240,7 @@ function Contact() {
               onChange={handleChange}
               required
             >
+
               <option value="">Choose a Service</option>
 
               <option value="Financial Planning">
@@ -242,7 +262,6 @@ function Contact() {
             </select>
 
             {/* MESSAGE */}
-
             <label>Your Message</label>
 
             <textarea
@@ -254,8 +273,7 @@ function Contact() {
               required
             />
 
-            {/* SUCCESS OR ERROR MESSAGE */}
-
+            {/* STATUS MESSAGE */}
             {statusMessage && (
               <div className={`contact-status ${statusType}`}>
                 {statusMessage}
@@ -263,7 +281,6 @@ function Contact() {
             )}
 
             {/* SEND BUTTON */}
-
             <button
               type="submit"
               disabled={loading}
