@@ -23,10 +23,9 @@ function Services() {
 
       try {
 
-        
-const response = await fetch(
-  "http://localhost/finance_intro_database-main/finance_intro_database/services.php"
-);
+        const response = await fetch(
+          "http://localhost/finance_intro_database-main/finance_intro_database/services.php"
+        );
 
         if (!response.ok) {
           throw new Error("Failed to fetch services");
@@ -172,13 +171,13 @@ const response = await fetch(
 
               <div
                 className="services-card"
-                key={service.service_id}
+                key={service.id}
               >
 
                 {/* SERVICE ICON */}
 
                 <div className="services-icon">
-                  {service.icon}
+                  {service.image}
                 </div>
 
                 {/* SERVICE TITLE */}
@@ -197,10 +196,12 @@ const response = await fetch(
 
                   {(Array.isArray(service.features)
                     ? service.features
-                    : []
+                    : typeof service.features === "string"
+                      ? service.features.split(",").map((feature) => feature.trim())
+                      : []
                   ).map((feature, index) => (
 
-                    <li key={index}>
+                    <li key={`${service.id}-feature-${index}`}>
 
                       <span>✓</span>
 
@@ -216,19 +217,19 @@ const response = await fetch(
 
                 <div className="services-card-buttons">
 
-                 <Link
-  to={`/services/${service.service_id}`}
-  className="services-learn-btn"
->
-  Learn More →
-</Link>
+                  <Link
+                    to={`/services/${service.id}`}
+                    className="services-learn-btn"
+                  >
+                    Learn More →
+                  </Link>
 
-               <Link
-  to={`/contact?service=${encodeURIComponent(service.title)}`}
-  className="services-enquire-btn"
->
-  Enquire Now →
-</Link>
+                  <Link
+                    to={`/contact?service=${encodeURIComponent(service.title)}`}
+                    className="services-enquire-btn"
+                  >
+                    Enquire Now →
+                  </Link>
 
                 </div>
 
@@ -274,7 +275,7 @@ const response = await fetch(
 
             {benefits.map((benefit, index) => (
 
-              <li key={index}>
+              <li key={`benefit-${index}`}>
 
                 <span>✓</span>
 
@@ -327,3 +328,4 @@ const response = await fetch(
 }
 
 export default Services;
+

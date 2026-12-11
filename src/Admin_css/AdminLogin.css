@@ -1,0 +1,146 @@
+
+/* LOGIN PAGE */
+
+.admin-login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(
+    135deg,
+    #102b4e,
+    #1685d4
+  );
+}
+
+/* LOGIN CARD */
+
+.admin-login-card {
+  width: 100%;
+  max-width: 450px;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* LOGO */
+
+.admin-login-logo {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.admin-login-icon {
+  font-size: 45px;
+  margin-bottom: 10px;
+}
+
+.admin-login-logo h1 {
+  color: #102b4e;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.admin-login-logo p {
+  color: #1685d4;
+  font-weight: 600;
+}
+
+/* FORM */
+
+.admin-login-card form h2 {
+  color: #102b4e;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.admin-login-subtitle {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+/* INPUT FIELDS */
+
+.admin-login-field {
+  margin-bottom: 20px;
+}
+
+.admin-login-field label {
+  display: block;
+  color: #102b4e;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.admin-login-field input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+.admin-login-field input:focus {
+  border-color: #1685d4;
+  box-shadow: 0 0 0 3px rgba(22, 133, 212, 0.1);
+}
+
+/* ERROR */
+
+.admin-login-error {
+  color: #dc2626;
+  background: #fee2e2;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+/* LOGIN BUTTON */
+
+.admin-login-btn {
+  width: 100%;
+  padding: 14px;
+  background: #102b4e;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.admin-login-btn:hover {
+  background: #1685d4;
+}
+
+.admin-login-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* FOOTER */
+
+.admin-login-footer {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 12px;
+  margin-top: 25px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+  .admin-login-card {
+    padding: 25px;
+  }
+
+  .admin-login-logo h1 {
+    font-size: 21px;
+  }
+}

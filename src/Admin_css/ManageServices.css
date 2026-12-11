@@ -1,0 +1,173 @@
+.manage-services {
+  padding: 25px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.manage-services-header {
+  margin-bottom: 25px;
+}
+
+.manage-services-header h2 {
+  color: #102b4e;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.manage-services-header p {
+  color: #666;
+  margin: 0;
+}
+
+.services-message {
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  background: #eef6ff;
+  color: #12345a;
+  border-radius: 8px;
+}
+
+.services-form {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+  margin-bottom: 30px;
+}
+
+.services-form h3,
+.services-table-container h3 {
+  color: #102b4e;
+  margin-bottom: 20px;
+}
+
+.services-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.services-form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.services-full-width {
+  grid-column: 1 / -1;
+}
+
+.services-form-group label {
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #333;
+}
+
+.services-form-group input,
+.services-form-group textarea {
+  padding: 12px;
+  border: 1px solid #d6dce5;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+  font-family: inherit;
+}
+
+.services-form-group input:focus,
+.services-form-group textarea:focus {
+  border-color: #1685d4;
+}
+
+.services-form-group textarea {
+  resize: vertical;
+}
+
+.services-form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.services-save-btn,
+.services-cancel-btn,
+.services-edit-btn,
+.services-delete-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.services-save-btn {
+  background: #12345a;
+  color: white;
+}
+
+.services-cancel-btn {
+  background: #e5e7eb;
+  color: #333;
+}
+
+.services-table-container {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+  overflow-x: auto;
+}
+
+.services-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+.services-table th,
+.services-table td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.services-table th {
+  background: #eef6ff;
+  color: #102b4e;
+}
+
+.services-description-cell {
+  max-width: 250px;
+}
+
+.services-action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.services-edit-btn {
+  background: #1685d4;
+  color: white;
+}
+
+.services-delete-btn {
+  background: #dc3545;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .manage-services {
+    padding: 15px;
+  }
+
+  .services-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services-full-width {
+    grid-column: auto;
+  }
+
+  .services-form,
+  .services-table-container {
+    padding: 15px;
+  }
+}
