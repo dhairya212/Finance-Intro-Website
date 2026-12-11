@@ -1,64 +1,72 @@
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "../Css/Services.css";
 
 function Services() {
 
-  const services = [
-    {
-      id: "financial-planning",
-      icon: "📋",
-      title: "Financial Planning",
-      description:
-        "Plan your finances, manage your money and work towards achieving your future financial goals.",
-      features: [
-        "Financial goal setting",
-        "Budget planning",
-        "Savings guidance",
-        "Future financial planning"
-      ]
-    },
-    {
-      id: "investment-advisory",
-      icon: "📊",
-      title: "Investment Advisory",
-      description:
-        "Understand different investment options and make informed decisions according to your financial goals.",
-      features: [
-        "Investment awareness",
-        "Risk understanding",
-        "Investment options",
-        "Long-term planning"
-      ]
-    },
-    {
-      id: "insurance-coverage",
-      icon: "🛡️",
-      title: "Insurance Coverage",
-      description:
-        "Learn about insurance options that can help protect you and your family against unexpected situations.",
-      features: [
-        "Life insurance awareness",
-        "Health insurance information",
-        "Coverage understanding",
-        "Insurance guidance"
-      ]
-    },
-    {
-      id: "mutual-funds",
-      icon: "👥",
-      title: "Mutual Funds",
-      description:
-        "Explore mutual fund concepts and understand how different funds work for long-term financial planning.",
-      features: [
-        "Mutual fund awareness",
-        "SIP information",
-        "Fund categories",
-        "Investment education"
-      ]
-    }
-  ];
+  // =====================================
+  // STATE MANAGEMENT
+  // =====================================
+
+  const [services, setServices] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  // =====================================
+  // FETCH SERVICES FROM DATABASE
+  // =====================================
+
+  useEffect(() => {
+
+    const fetchServices = async () => {
+
+      try {
+
+        
+const response = await fetch(
+  "http://localhost/finance_intro_database-main/finance_intro_database/services.php"
+);
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch services");
+        }
+
+        const data = await response.json();
+
+        if (data.success && Array.isArray(data.services)) {
+
+          setServices(data.services);
+
+        } else {
+
+          setError(data.message || "Unable to load services");
+
+        }
+
+      } catch (err) {
+
+        console.error("Services Fetch Error:", err);
+
+        setError(
+          "Unable to load services. Please check your server connection."
+        );
+
+      } finally {
+
+        setLoading(false);
+
+      }
+
+    };
+
+    fetchServices();
+
+  }, []);
+
+  // =====================================
+  // WHY CHOOSE US BENEFITS
+  // =====================================
 
   const benefits = [
     "Customer-focused approach",
@@ -69,7 +77,12 @@ function Services() {
     "Long-term financial planning"
   ];
 
+  // =====================================
+  // RETURN JSX
+  // =====================================
+
   return (
+
     <div className="services-container">
 
       {/* HERO SECTION */}
@@ -133,56 +146,109 @@ function Services() {
 
       <section className="services-list">
 
-        <div className="services-grid">
+        {/* LOADING MESSAGE */}
 
-          {services.map((service) => (
+        {loading && (
+          <p className="services-loading">
+            Loading services...
+          </p>
+        )}
 
-            <div className="services-card" key={service.id}>
+        {/* ERROR MESSAGE */}
 
-              <div className="services-icon">
-                {service.icon}
+        {error && (
+          <p className="services-error">
+            {error}
+          </p>
+        )}
+
+        {/* SERVICES GRID */}
+
+        {!loading && !error && (
+
+          <div className="services-grid">
+
+            {services.map((service) => (
+
+              <div
+                className="services-card"
+                key={service.service_id}
+              >
+
+                {/* SERVICE ICON */}
+
+                <div className="services-icon">
+                  {service.icon}
+                </div>
+
+                {/* SERVICE TITLE */}
+
+                <h3>{service.title}</h3>
+
+                {/* SERVICE DESCRIPTION */}
+
+                <p>{service.description}</p>
+
+                {/* SERVICE FEATURES */}
+
+                <h4>What You Can Explore</h4>
+
+                <ul>
+
+                  {(Array.isArray(service.features)
+                    ? service.features
+                    : []
+                  ).map((feature, index) => (
+
+                    <li key={index}>
+
+                      <span>✓</span>
+
+                      {feature}
+
+                    </li>
+
+                  ))}
+
+                </ul>
+
+                {/* SERVICE BUTTONS */}
+
+                <div className="services-card-buttons">
+
+                 <Link
+  to={`/services/${service.service_id}`}
+  className="services-learn-btn"
+>
+  Learn More →
+</Link>
+
+               <Link
+  to={`/contact?service=${encodeURIComponent(service.title)}`}
+  className="services-enquire-btn"
+>
+  Enquire Now →
+</Link>
+
+                </div>
+
               </div>
 
-              <h3>{service.title}</h3>
+            ))}
 
-              <p>{service.description}</p>
+          </div>
 
-              <h4>What You Can Explore</h4>
+        )}
 
-              <ul>
-                {service.features.map((feature, i) => (
-                  <li key={i}>
-                    <span>✓</span>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
+        {/* NO SERVICES MESSAGE */}
 
-              {/* SERVICE BUTTONS */}
+        {!loading && !error && services.length === 0 && (
 
-              <div className="services-card-buttons">
+          <p className="services-error">
+            No services found in the database.
+          </p>
 
-                <Link
-                  to={`/services/${service.id}`}
-                  className="services-learn-btn"
-                >
-                  Learn More →
-                </Link>
-
-                <Link
-                  to={`/contact?service=${encodeURIComponent(service.title)}`}
-                  className="services-enquire-btn"
-                >
-                  Enquire Now →
-                </Link>
-
-              </div>
-
-            </div>
-
-          ))}
-
-        </div>
+        )}
 
       </section>
 
@@ -205,12 +271,19 @@ function Services() {
           </p>
 
           <ul>
+
             {benefits.map((benefit, index) => (
+
               <li key={index}>
+
                 <span>✓</span>
+
                 {benefit}
+
               </li>
+
             ))}
+
           </ul>
 
         </div>
@@ -248,7 +321,9 @@ function Services() {
       </section>
 
     </div>
+
   );
+
 }
 
 export default Services;

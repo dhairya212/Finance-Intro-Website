@@ -23,7 +23,7 @@ function Contact() {
 
   // PHP API URL
   const API_URL =
-    "http://localhost/finance_backend/contact.php";
+    " http://localhost/finance_intro_database-main/finance_intro_database/contact.php";
 
   // Handle Input Changes
   const handleChange = (e) => {
