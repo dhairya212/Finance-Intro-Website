@@ -17,10 +17,10 @@ function Blogs() {
   // =====================================
 
   const API_URL =
-    "http://localhost/finance_intro_database-main/finance_intro_database/blogs.php";
+    "http://localhost/finance_backend/blogs.php";
 
   const imageBaseURL =
-    "http://localhost/finance_intro_database-main/finance_intro_database/blogs_image/";
+    "http://localhost/finance_backend/blogs_image/";
 
   // =====================================
   // FETCH BLOGS FROM DATABASE

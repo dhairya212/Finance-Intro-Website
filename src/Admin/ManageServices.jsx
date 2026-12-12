@@ -2,13 +2,8 @@
 import React, { useCallback, useEffect, useState } from "react";
 import "../Admin_css/ManageServices.css";
 
-// PHP API URLs
-const BASE_URL =
-  "http://localhost/finance_intro_database-main/finance_intro_database";
-
-const SERVICES_URL = `${BASE_URL}/services.php`;
-const UPDATE_URL = `${BASE_URL}/update_service.php`;
-const DELETE_URL = `${BASE_URL}/delete_service.php`;
+const API_URL =
+  "http://localhost/finance_backend/services.php";
 
 function ManageServices() {
   const [services, setServices] = useState([]);
@@ -83,13 +78,17 @@ function ManageServices() {
         ? { ...formData, id: editingId }
         : formData;
 
-      const response = await fetch(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
+    try {
+      const response = await fetch(
+        `http://localhost/finance_backend/${endpoint}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(payload),
+        }
+      );
 
       const result = await response.json();
 
@@ -154,17 +153,16 @@ function ManageServices() {
     }
 
     try {
-      setMessage("");
-
-      const response = await fetch(DELETE_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          id: Number(id),
-        }),
-      });
+      const response = await fetch(
+        "http://localhost/finance_backend/delete_service.php",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ id }),
+        }
+      );
 
       const result = await response.json();
 

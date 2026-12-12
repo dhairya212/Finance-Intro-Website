@@ -24,7 +24,7 @@ function Services() {
       try {
 
         const response = await fetch(
-          "http://localhost/finance_intro_database-main/finance_intro_database/services.php"
+          "http://localhost/finance_backend/services.php"
         );
 
         if (!response.ok) {

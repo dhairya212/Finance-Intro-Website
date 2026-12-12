@@ -1,6 +1,7 @@
-
 import React, { useEffect, useState } from "react";
 import "../Admin_css/ContactMessages.css";
+
+const API_URL = "http://localhost/finance_backend/getcontact.php";
 
 function ContactMessages() {
   const [messages, setMessages] = useState([]);
@@ -8,60 +9,65 @@ function ContactMessages() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // PHP API URL
-  const API_URL =
-    "http://localhost/finance_intro_database-main/finance_intro_database/getcontact.php";
-
-  // Fetch contact messages from database
-  const fetchMessages = async () => {
+  async function fetchMessages() {
     setLoading(true);
     setError("");
 
     try {
       const response = await fetch(API_URL, {
         method: "GET",
-        headers: {
-          Accept: "application/json",
-        },
+        headers: { Accept: "application/json" },
       });
 
-      const data = await response.json();
+      const raw = await response.text();
+      let data;
 
-      if (response.ok && data.success) {
-        setMessages(data.messages || []);
-      } else {
-        setError(data.message || "Unable to load messages.");
+      try {
+        data = JSON.parse(raw);
+      } catch {
+        console.error("getcontact.php returned non-JSON:", raw);
+        throw new Error(
+          "The PHP API returned HTML instead of JSON. Check the XAMPP/PHP error log."
+        );
       }
+
+      if (!response.ok) {
+        throw new Error(data.message || `Server error (${response.status}).`);
+      }
+
+      if (!data.success) {
+        throw new Error(data.message || "Unable to load messages.");
+      }
+
+      setMessages(Array.isArray(data.messages) ? data.messages : []);
     } catch (err) {
       console.error("Fetch Error:", err);
-      setError("Unable to connect to server. Please check XAMPP.");
+      setError(
+        err.message || "Unable to connect to the server. Check XAMPP."
+      );
     } finally {
       setLoading(false);
     }
-  };
+  }
 
-  // Load messages when component opens
   useEffect(() => {
     fetchMessages();
   }, []);
 
-  // Search contact messages
-  const filteredMessages = messages.filter((message) => {
-    const searchText = search.toLowerCase().trim();
+  const searchText = search.toLowerCase().trim();
 
-    return (
-      String(message.name || "").toLowerCase().includes(searchText) ||
-      String(message.email || "").toLowerCase().includes(searchText) ||
-      String(message.phone || "").toLowerCase().includes(searchText) ||
-      String(message.service || "").toLowerCase().includes(searchText) ||
-      String(message.message || "").toLowerCase().includes(searchText)
-    );
-  });
+  const filteredMessages = messages.filter((message) =>
+    [
+      message.name,
+      message.email,
+      message.phone,
+      message.service,
+      message.message,
+    ].some((value) => String(value || "").toLowerCase().includes(searchText))
+  );
 
   return (
     <div className="contact-messages-page">
-
-      {/* PAGE HEADER */}
       <div className="contact-messages-header">
         <div>
           <h2>Contact Messages</h2>
@@ -77,43 +83,30 @@ function ContactMessages() {
         </button>
       </div>
 
-      {/* MESSAGE SUMMARY */}
       <div className="contact-summary-card">
         <div className="contact-summary-icon">📩</div>
-
         <div>
           <h3>{messages.length}</h3>
           <p>Total Messages</p>
         </div>
       </div>
 
-      {/* SEARCH BOX */}
       <div className="contact-search-box">
         <input
           type="text"
           placeholder="Search by name, email, phone, service..."
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(event) => setSearch(event.target.value)}
         />
       </div>
 
-      {/* ERROR MESSAGE */}
-      {error && (
-        <div className="contact-error">
-          {error}
-        </div>
-      )}
+      {error && <div className="contact-error">{error}</div>}
 
-      {/* LOADING */}
       {loading ? (
-        <div className="contact-loading">
-          Loading contact messages...
-        </div>
+        <div className="contact-loading">Loading contact messages...</div>
       ) : (
         <div className="contact-table-container">
           <table className="contact-messages-table">
-
-            {/* TABLE HEADER */}
             <thead>
               <tr>
                 <th>ID</th>
@@ -125,38 +118,28 @@ function ContactMessages() {
               </tr>
             </thead>
 
-            {/* TABLE BODY */}
             <tbody>
               {filteredMessages.length > 0 ? (
                 filteredMessages.map((message, index) => (
-                  <tr key={message.id || index}>
-
-                    <td>{message.id || index + 1}</td>
-
-                    <td className="contact-name">
-                      {message.name || "N/A"}
-                    </td>
-
+                  <tr key={message.id ?? index}>
+                    <td>{message.id ?? index + 1}</td>
+                    <td className="contact-name">{message.name || "N/A"}</td>
                     <td>
-                      <a href={`mailto:${message.email}`}>
-                        {message.email || "N/A"}
-                      </a>
+                      {message.email ? (
+                        <a href={`mailto:${message.email}`}>{message.email}</a>
+                      ) : (
+                        "N/A"
+                      )}
                     </td>
-
-                    <td>
-                      {message.phone || "N/A"}
-                    </td>
-
+                    <td>{message.phone || "N/A"}</td>
                     <td>
                       <span className="contact-service-badge">
                         {message.service || "General"}
                       </span>
                     </td>
-
                     <td className="contact-message-text">
                       {message.message || "N/A"}
                     </td>
-
                   </tr>
                 ))
               ) : (
@@ -167,7 +150,6 @@ function ContactMessages() {
                 </tr>
               )}
             </tbody>
-
           </table>
         </div>
       )}
