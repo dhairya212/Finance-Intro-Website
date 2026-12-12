@@ -1,47 +1,65 @@
-import React, { useEffect, useState } from "react";
+
+import React, { useCallback, useEffect, useState } from "react";
 import "../Admin_css/ManageServices.css";
 
-const API_URL =
-  "http://localhost/finance_intro_database-main/finance_intro_database/services.php";
+// PHP API URLs
+const BASE_URL =
+  "http://localhost/finance_intro_database-main/finance_intro_database";
+
+const SERVICES_URL = `${BASE_URL}/services.php`;
+const UPDATE_URL = `${BASE_URL}/update_service.php`;
+const DELETE_URL = `${BASE_URL}/delete_service.php`;
 
 function ManageServices() {
   const [services, setServices] = useState([]);
 
   const [formData, setFormData] = useState({
+    service: "",
     title: "",
     description: "",
-    image: "",
+    icon: "",
   });
 
   const [editingId, setEditingId] = useState(null);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
 
-  // Get services from PHP API
-  const fetchServices = async () => {
+  // =====================================
+  // FETCH SERVICES
+  // =====================================
+  const fetchServices = useCallback(async () => {
     try {
-      setLoading(true);
+      const response = await fetch(SERVICES_URL);
 
-      const response = await fetch(API_URL);
+      if (!response.ok) {
+        throw new Error("Failed to fetch services");
+      }
+
       const data = await response.json();
 
-      if (data.success) {
-        setServices(data.services || []);
+      if (Array.isArray(data)) {
+        setServices(data);
+      } else if (data.success && Array.isArray(data.services)) {
+        setServices(data.services);
       } else {
-        setMessage(data.message || "Unable to load services.");
+        setServices([]);
       }
     } catch (error) {
-      setMessage("Cannot connect to the PHP API.");
-    } finally {
-      setLoading(false);
+      console.error("Fetch error:", error);
+      setMessage("Unable to fetch services.");
     }
-  };
-
-  useEffect(() => {
-    fetchServices();
   }, []);
 
-  // Handle form input
+  // =====================================
+  // USE EFFECT
+  // =====================================
+  useEffect(() => {
+    fetchServices();
+  }, [fetchServices]);
+
+  // =====================================
+  // HANDLE INPUT CHANGE
+  // =====================================
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -49,217 +67,257 @@ function ManageServices() {
     });
   };
 
-  // Add or update service
+  // =====================================
+  // ADD / UPDATE SERVICE
+  // =====================================
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const endpoint = editingId
-      ? "update_service.php"
-      : "services.php";
-
-    const payload = editingId
-      ? { ...formData, id: editingId }
-      : formData;
+    setLoading(true);
+    setMessage("");
 
     try {
-      const response = await fetch(
-        `http://localhost/finance_intro_database-main/finance_intro_database/${endpoint}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(payload),
-        }
-      );
+      const url = editingId ? UPDATE_URL : SERVICES_URL;
 
-      const data = await response.json();
+      const payload = editingId
+        ? { ...formData, id: editingId }
+        : formData;
 
-      if (data.success) {
-        setMessage(data.message || "Service saved successfully.");
-        resetForm();
-        fetchServices();
+      const response = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setMessage(result.message || "Service saved successfully.");
+
+        setFormData({
+          service: "",
+          title: "",
+          description: "",
+          icon: "",
+        });
+
+        setEditingId(null);
+
+        await fetchServices();
       } else {
-        setMessage(data.message || "Unable to save service.");
+        setMessage(result.message || "Unable to save service.");
       }
     } catch (error) {
-      setMessage("Error connecting to the server.");
+      console.error("Save error:", error);
+      setMessage("Server error while saving service.");
+    } finally {
+      setLoading(false);
     }
   };
 
-  // Edit service
+  // =====================================
+  // EDIT SERVICE
+  // =====================================
   const handleEdit = (service) => {
     setEditingId(service.id);
 
     setFormData({
+      service: service.service || "",
       title: service.title || "",
       description: service.description || "",
-      image: service.image || "",
+      icon: service.icon || "",
+    });
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
+  // =====================================
+  // DELETE SERVICE
+  // =====================================
+  const handleDelete = async (id) => {
+    if (!id) {
+      setMessage("Invalid service ID.");
+      return;
+    }
+
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this service?"
+    );
+
+    if (!confirmDelete) {
+      return;
+    }
+
+    try {
+      setMessage("");
+
+      const response = await fetch(DELETE_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          id: Number(id),
+        }),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setMessage("Service deleted successfully.");
+
+        setServices((previousServices) =>
+          previousServices.filter(
+            (service) => Number(service.id) !== Number(id)
+          )
+        );
+      } else {
+        setMessage(result.message || "Unable to delete service.");
+      }
+    } catch (error) {
+      console.error("Delete error:", error);
+      setMessage("Server error while deleting service.");
+    }
+  };
+
+  // =====================================
+  // CANCEL EDIT
+  // =====================================
+  const handleCancel = () => {
+    setEditingId(null);
+
+    setFormData({
+      service: "",
+      title: "",
+      description: "",
+      icon: "",
     });
 
     setMessage("");
   };
 
-  // Delete service
-  const handleDelete = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this service?")) {
-      return;
-    }
-
-    try {
-      const response = await fetch(
-        "http://localhost/finance_intro_database-main/finance_intro_database/delete_service.php",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ id }),
-        }
-      );
-
-      const data = await response.json();
-
-      if (data.success) {
-        setMessage("Service deleted successfully.");
-        fetchServices();
-      } else {
-        setMessage(data.message || "Unable to delete service.");
-      }
-    } catch (error) {
-      setMessage("Error connecting to the server.");
-    }
-  };
-
-  // Reset form
-  const resetForm = () => {
-    setFormData({
-      title: "",
-      description: "",
-      image: "",
-    });
-
-    setEditingId(null);
-  };
-
+  // =====================================
+  // JSX
+  // =====================================
   return (
-    <div className="manage-services">
-      <div className="manage-services-header">
-        <h2>Manage Services</h2>
-        <p>Add, update, and manage Dharma Fin Solution services.</p>
-      </div>
+    <div className="manage-services-container">
+      <h2>{editingId ? "Edit Service" : "Add Service"}</h2>
 
-      {message && <div className="services-message">{message}</div>}
+      {message && (
+        <p className="service-message">
+          {message}
+        </p>
+      )}
 
-      <form className="services-form" onSubmit={handleSubmit}>
-        <h3>{editingId ? "Update Service" : "Add New Service"}</h3>
+      {/* SERVICE FORM */}
+      <form onSubmit={handleSubmit} className="service-form">
+        <input
+          type="text"
+          name="service"
+          placeholder="Service ID (e.g. mutual-funds)"
+          value={formData.service}
+          onChange={handleChange}
+          required
+        />
 
-        <div className="services-form-grid">
-          <div className="services-form-group">
-            <label>Service Title</label>
-            <input
-              type="text"
-              name="title"
-              value={formData.title}
-              onChange={handleChange}
-              placeholder="Enter service title"
-              required
-            />
-          </div>
+        <input
+          type="text"
+          name="title"
+          placeholder="Service Title"
+          value={formData.title}
+          onChange={handleChange}
+          required
+        />
 
-          <div className="services-form-group">
-            <label>Image URL</label>
-            <input
-              type="text"
-              name="image"
-              value={formData.image}
-              onChange={handleChange}
-              placeholder="Enter image URL"
-            />
-          </div>
+        <input
+          type="text"
+          name="icon"
+          placeholder="Service Icon"
+          value={formData.icon}
+          onChange={handleChange}
+        />
 
-          <div className="services-form-group services-full-width">
-            <label>Description</label>
-            <textarea
-              name="description"
-              value={formData.description}
-              onChange={handleChange}
-              placeholder="Enter service description"
-              rows="5"
-              required
-            />
-          </div>
-        </div>
+        <textarea
+          name="description"
+          placeholder="Service Description"
+          value={formData.description}
+          onChange={handleChange}
+          required
+        />
 
-        <div className="services-form-actions">
-          <button type="submit" className="services-save-btn">
-            {editingId ? "Update Service" : "Add Service"}
+        <button type="submit" disabled={loading}>
+          {loading
+            ? "Please Wait..."
+            : editingId
+            ? "Update Service"
+            : "Add Service"}
+        </button>
+
+        {editingId && (
+          <button
+            type="button"
+            onClick={handleCancel}
+          >
+            Cancel
           </button>
-
-          {editingId && (
-            <button
-              type="button"
-              className="services-cancel-btn"
-              onClick={resetForm}
-            >
-              Cancel
-            </button>
-          )}
-        </div>
+        )}
       </form>
 
-      <div className="services-table-container">
-        <h3>Service List</h3>
+      {/* SERVICE LIST */}
+      <div className="service-list">
+        <h2>Service List</h2>
 
-        {loading ? (
-          <p>Loading services...</p>
-        ) : (
-          <table className="services-table">
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Service Title</th>
-                <th>Description</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Service Title</th>
+              <th>Description</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
 
-            <tbody>
-              {services.length === 0 ? (
-                <tr>
-                  <td colSpan="4">No services found.</td>
+          <tbody>
+            {services.length > 0 ? (
+              services.map((service) => (
+                <tr key={service.id}>
+                  <td>{service.id}</td>
+
+                  <td>{service.title}</td>
+
+                  <td>{service.description}</td>
+
+                  <td>
+                    <button
+                      type="button"
+                      onClick={() => handleEdit(service)}
+                    >
+                      Edit
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(service.id)}
+                    >
+                      Delete
+                    </button>
+                  </td>
                 </tr>
-              ) : (
-                services.map((service) => (
-                  <tr key={service.id}>
-                    <td>{service.id}</td>
-                    <td>{service.title}</td>
-                    <td className="services-description-cell">
-                      {service.description}
-                    </td>
-                    <td>
-                      <div className="services-action-buttons">
-                        <button
-                          className="services-edit-btn"
-                          onClick={() => handleEdit(service)}
-                        >
-                          Edit
-                        </button>
-
-                        <button
-                          className="services-delete-btn"
-                          onClick={() => handleDelete(service.id)}
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        )}
+              ))
+            ) : (
+              <tr>
+                <td colSpan="4">
+                  No services found.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
       </div>
     </div>
   );
