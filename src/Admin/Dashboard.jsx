@@ -25,37 +25,54 @@ function Dashboard() {
       {/* Sidebar */}
       <Sidebar onLogout={handleLogout} />
 
-      {/* Main Dashboard Area */}
+      {/* Main Dashboard */}
       <div className="admin-dashboard-main">
 
         {/* Dashboard Header */}
         <header className="admin-dashboard-header">
 
           <div className="admin-dashboard-header-text">
+            <span className="admin-header-tag">
+              ADMINISTRATION PANEL
+            </span>
+
             <h1>Admin Dashboard</h1>
+
             <p>
-              Welcome to Dharma Fin Solution Admin Panel
+              Welcome back to Dharma Fin Solution Admin Panel
             </p>
           </div>
 
           {/* Admin Profile */}
           <div className="admin-profile">
             <div className="admin-profile-icon">
-              👤
+              A
             </div>
 
             <div className="admin-profile-info">
               <h4>Administrator</h4>
-              <p>Admin</p>
+
+              <p>
+                <span className="admin-status-dot"></span>
+                Admin Account
+              </p>
             </div>
           </div>
 
         </header>
 
         {/* Dashboard Content */}
-        <section className="admin-dashboard-content">
+        <main className="admin-dashboard-content">
           <Outlet />
-        </section>
+        </main>
+
+        {/* Footer */}
+        <footer className="admin-dashboard-footer">
+          <p>
+            © {new Date().getFullYear()} Dharma Fin Solution.
+            All Rights Reserved.
+          </p>
+        </footer>
 
       </div>
     </div>

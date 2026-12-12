@@ -22,12 +22,7 @@ function DashboardHome() {
       icon: "📩",
       color: "#e8f5e9",
     },
-    {
-      title: "Appointments",
-      count: "0",
-      icon: "📅",
-      color: "#fff3e0",
-    },
+  
   ];
 
   return (

@@ -8,17 +8,11 @@ function ContactMessages() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // PHP API URLs
+  // PHP API URL
   const API_URL =
-    "http://localhost/finance_intro_database-main/finance_intro_database/contact_messages.php";
+    "http://localhost/finance_intro_database-main/finance_intro_database/getcontact.php";
 
-  const DELETE_URL =
-    "http://localhost/finance_intro_database-main/finance_intro_database/delete_contact.php";
-
-  // =====================================
-  // FETCH CONTACT MESSAGES
-  // =====================================
-
+  // Fetch contact messages from database
   const fetchMessages = async () => {
     setLoading(true);
     setError("");
@@ -29,7 +23,6 @@ function ContactMessages() {
         headers: {
           Accept: "application/json",
         },
-        credentials: "include",
       });
 
       const data = await response.json();
@@ -40,11 +33,8 @@ function ContactMessages() {
         setError(data.message || "Unable to load messages.");
       }
     } catch (err) {
-      console.error("Fetch Messages Error:", err);
-
-      setError(
-        "Unable to connect to server. Please check XAMPP."
-      );
+      console.error("Fetch Error:", err);
+      setError("Unable to connect to server. Please check XAMPP.");
     } finally {
       setLoading(false);
     }
@@ -55,93 +45,27 @@ function ContactMessages() {
     fetchMessages();
   }, []);
 
-  // =====================================
-  // DELETE CONTACT MESSAGE
-  // =====================================
-
-  const handleDelete = async (id) => {
-    const confirmDelete = window.confirm(
-      "Are you sure you want to delete this message?"
-    );
-
-    if (!confirmDelete) {
-      return;
-    }
-
-    try {
-      const response = await fetch(DELETE_URL, {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          id: id,
-        }),
-      });
-
-      const data = await response.json();
-
-      if (response.ok && data.success) {
-        alert("Message deleted successfully!");
-
-        fetchMessages();
-      } else {
-        alert(data.message || "Unable to delete message.");
-      }
-    } catch (err) {
-      console.error("Delete Message Error:", err);
-
-      alert("Server connection failed.");
-    }
-  };
-
-  // =====================================
-  // SEARCH MESSAGES
-  // =====================================
-
+  // Search contact messages
   const filteredMessages = messages.filter((message) => {
-    const searchText = search.toLowerCase();
+    const searchText = search.toLowerCase().trim();
 
     return (
-      String(message.name || "")
-        .toLowerCase()
-        .includes(searchText) ||
-
-      String(message.email || "")
-        .toLowerCase()
-        .includes(searchText) ||
-
-      String(message.phone || "")
-        .toLowerCase()
-        .includes(searchText) ||
-
-      String(message.service || "")
-        .toLowerCase()
-        .includes(searchText) ||
-
-      String(message.message || "")
-        .toLowerCase()
-        .includes(searchText)
+      String(message.name || "").toLowerCase().includes(searchText) ||
+      String(message.email || "").toLowerCase().includes(searchText) ||
+      String(message.phone || "").toLowerCase().includes(searchText) ||
+      String(message.service || "").toLowerCase().includes(searchText) ||
+      String(message.message || "").toLowerCase().includes(searchText)
     );
   });
-
-  // =====================================
-  // PAGE UI
-  // =====================================
 
   return (
     <div className="contact-messages-page">
 
       {/* PAGE HEADER */}
       <div className="contact-messages-header">
-
         <div>
           <h2>Contact Messages</h2>
-
-          <p>
-            Manage messages received from website visitors.
-          </p>
+          <p>Manage messages received from website visitors.</p>
         </div>
 
         <button
@@ -151,34 +75,26 @@ function ContactMessages() {
         >
           {loading ? "Loading..." : "↻ Refresh"}
         </button>
-
       </div>
 
       {/* MESSAGE SUMMARY */}
       <div className="contact-summary-card">
-
-        <div className="contact-summary-icon">
-          📩
-        </div>
+        <div className="contact-summary-icon">📩</div>
 
         <div>
           <h3>{messages.length}</h3>
-
           <p>Total Messages</p>
         </div>
-
       </div>
 
-      {/* SEARCH */}
+      {/* SEARCH BOX */}
       <div className="contact-search-box">
-
         <input
           type="text"
           placeholder="Search by name, email, phone, service..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
-
       </div>
 
       {/* ERROR MESSAGE */}
@@ -194,11 +110,10 @@ function ContactMessages() {
           Loading contact messages...
         </div>
       ) : (
-
         <div className="contact-table-container">
-
           <table className="contact-messages-table">
 
+            {/* TABLE HEADER */}
             <thead>
               <tr>
                 <th>ID</th>
@@ -207,28 +122,24 @@ function ContactMessages() {
                 <th>Phone</th>
                 <th>Service</th>
                 <th>Message</th>
-                <th>Date</th>
-                <th>Action</th>
               </tr>
             </thead>
 
+            {/* TABLE BODY */}
             <tbody>
-
               {filteredMessages.length > 0 ? (
+                filteredMessages.map((message, index) => (
+                  <tr key={message.id || index}>
 
-                filteredMessages.map((message) => (
-
-                  <tr key={message.id}>
-
-                    <td>{message.id}</td>
+                    <td>{message.id || index + 1}</td>
 
                     <td className="contact-name">
-                      {message.name}
+                      {message.name || "N/A"}
                     </td>
 
                     <td>
                       <a href={`mailto:${message.email}`}>
-                        {message.email}
+                        {message.email || "N/A"}
                       </a>
                     </td>
 
@@ -243,53 +154,23 @@ function ContactMessages() {
                     </td>
 
                     <td className="contact-message-text">
-                      {message.message}
-                    </td>
-
-                    <td>
-                      {message.created_at
-                        ? new Date(
-                            message.created_at
-                          ).toLocaleDateString("en-IN")
-                        : "N/A"}
-                    </td>
-
-                    <td>
-                      <button
-                        className="contact-delete-btn"
-                        onClick={() =>
-                          handleDelete(message.id)
-                        }
-                      >
-                        Delete
-                      </button>
+                      {message.message || "N/A"}
                     </td>
 
                   </tr>
-
                 ))
-
               ) : (
-
                 <tr>
-                  <td
-                    colSpan="8"
-                    className="contact-empty"
-                  >
+                  <td colSpan="6" className="contact-empty">
                     No contact messages found.
                   </td>
                 </tr>
-
               )}
-
             </tbody>
 
           </table>
-
         </div>
-
       )}
-
     </div>
   );
 }

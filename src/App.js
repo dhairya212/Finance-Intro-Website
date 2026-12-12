@@ -1,10 +1,6 @@
 
 import React from "react";
 
-// =====================================
-// STEP 1: IMPORT REACT ROUTER
-// =====================================
-
 import {
   BrowserRouter,
   Routes,
@@ -14,7 +10,7 @@ import {
 } from "react-router-dom";
 
 // =====================================
-// STEP 2: IMPORT WEBSITE COMPONENTS
+// IMPORT WEBSITE COMPONENTS
 // =====================================
 
 import Header from "./Components/Header";
@@ -24,7 +20,7 @@ import ScrollToTop from "./Components/ScrollToTop";
 import FloatingContact from "./Components/FloatingContact";
 
 // =====================================
-// STEP 3: IMPORT WEBSITE PAGES
+// IMPORT WEBSITE PAGES
 // =====================================
 
 import Home from "./Pages/Home";
@@ -38,7 +34,7 @@ import Faqs from "./Pages/Faqs";
 import EMICalculatorPage from "./Pages/EMICalculatorPage";
 
 // =====================================
-// STEP 4: IMPORT ADMIN COMPONENTS
+// IMPORT ADMIN COMPONENTS
 // =====================================
 
 import AdminLogin from "./Admin/AdminLogin";
@@ -49,30 +45,28 @@ import ManageBlogs from "./Admin/ManageBlogs";
 import ContactMessages from "./Admin/ContactMessages";
 
 // =====================================
-// STEP 5: IMPORT APP CSS
+// IMPORT CSS
 // =====================================
 
 import "./App.css";
 
 // =====================================
-// STEP 6: APP CONTENT
+// APP CONTENT
 // =====================================
 
 function AppContent() {
   const location = useLocation();
 
-  // Check Admin Page
   const isAdmin = location.pathname.startsWith("/admin");
 
   return (
     <>
-      {/* Scroll To Top */}
       <ScrollToTop />
 
-      {/* Website Header */}
+      {/* WEBSITE HEADER */}
       {!isAdmin && <Header />}
 
-      {/* Main Content */}
+      {/* MAIN CONTENT */}
       <main
         className={
           isAdmin
@@ -86,71 +80,42 @@ function AppContent() {
               WEBSITE ROUTES
           ===================================== */}
 
-          {/* Home Page */}
-          <Route
-            path="/"
-            element={<Home />}
-          />
+          <Route path="/" element={<Home />} />
 
-          {/* About Page */}
-          <Route
-            path="/about"
-            element={<About />}
-          />
+          <Route path="/about" element={<About />} />
 
-          {/* Services Page */}
-          <Route
-            path="/services"
-            element={<Services />}
-          />
+          <Route path="/services" element={<Services />} />
 
-          {/* Service Details */}
           <Route
             path="/services/:serviceId"
             element={<Servicedetails />}
           />
 
-          {/* EMI Calculator */}
           <Route
             path="/emi-calculator"
             element={<EMICalculatorPage />}
           />
 
-          {/* Why Choose Us */}
           <Route
             path="/whychooseus"
             element={<WhyChooseUs />}
           />
 
-          {/* Contact Page */}
-          <Route
-            path="/contact"
-            element={<Contact />}
-          />
+          <Route path="/contact" element={<Contact />} />
 
-          {/* Blogs Page */}
-          <Route
-            path="/blogs"
-            element={<Blogs />}
-          />
+          <Route path="/blogs" element={<Blogs />} />
 
-          {/* Blog Details */}
           <Route
             path="/blogs/:id"
             element={<BlogDetails />}
           />
 
-          {/* FAQs Page */}
-          <Route
-            path="/faqs"
-            element={<Faqs />}
-          />
+          <Route path="/faqs" element={<Faqs />} />
 
           {/* =====================================
-              ADMIN ROUTES
+              ADMIN LOGIN ROUTES
           ===================================== */}
 
-          {/* Redirect Admin */}
           <Route
             path="/admin"
             element={
@@ -161,7 +126,6 @@ function AppContent() {
             }
           />
 
-          {/* Admin Login */}
           <Route
             path="/admin/login"
             element={<AdminLogin />}
@@ -175,7 +139,6 @@ function AppContent() {
             path="/admin/dashboard"
             element={<Dashboard />}
           >
-
             {/* Dashboard Home */}
             <Route
               index
@@ -199,7 +162,6 @@ function AppContent() {
               path="contacts"
               element={<ContactMessages />}
             />
-
           </Route>
 
           {/* =====================================
@@ -215,6 +177,14 @@ function AppContent() {
                 <p>
                   The requested page does not exist.
                 </p>
+
+                <button
+                  onClick={() => {
+                    window.location.href = "/";
+                  }}
+                >
+                  Go to Home
+                </button>
               </div>
             }
           />
@@ -222,17 +192,17 @@ function AppContent() {
         </Routes>
       </main>
 
-      {/* Website Footer */}
+      {/* WEBSITE FOOTER */}
       {!isAdmin && <Footer />}
 
-      {/* Floating Contact Buttons */}
+      {/* FLOATING CONTACT */}
       {!isAdmin && <FloatingContact />}
     </>
   );
 }
 
 // =====================================
-// STEP 7: MAIN APP COMPONENT
+// MAIN APP
 // =====================================
 
 function App() {
@@ -244,9 +214,5 @@ function App() {
     </BrowserRouter>
   );
 }
-
-// =====================================
-// STEP 8: EXPORT APP
-// =====================================
 
 export default App;

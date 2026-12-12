@@ -6,7 +6,7 @@ function Sidebar({ onLogout }) {
   return (
     <aside className="admin-sidebar-new">
       <div className="admin-sidebar-new-logo">
-        <h2>Dharma Fin</h2>
+        <h2>Dharma Fin Solution</h2>
         <span>Admin Panel</span>
       </div>
 
