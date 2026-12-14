@@ -27,7 +27,7 @@ function AdminLogin() {
 
     try {
       const response = await fetch(
-        "http://localhost/finance_intro_database-main/finance_intro_database/admin_login.php",
+        "http://localhost/finance_backend/admin_login.php",
         {
           method: "POST",
           credentials: "include",

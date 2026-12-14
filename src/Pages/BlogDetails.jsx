@@ -19,10 +19,10 @@ function BlogDetails() {
   // =====================================
 
   const API_URL =
-    "http://localhost/finance_intro_database-main/finance_intro_database/blog_details.php";
+    "http://localhost/finance_backend/blog_details.php";
 
   const IMAGE_BASE_URL =
-    "http://localhost/finance_intro_database-main/finance_intro_database/blogs_image/";
+    "http://localhost/finance_backend/blogs_image/";
 
   // =====================================
   // FETCH BLOG DETAILS

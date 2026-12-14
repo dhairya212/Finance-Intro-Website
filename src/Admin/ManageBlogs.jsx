@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import "../Admin_css/ManageBlogs.css";
 
 const API_URL =
-  "http://localhost/finance_intro_database-main/finance_intro_database/blogs.php";
+  "http://localhost/finance_backend/blogs.php";
 
 function ManageBlogs() {
   const [blogs, setBlogs] = useState([]);
@@ -63,7 +63,7 @@ function ManageBlogs() {
 
     try {
       const response = await fetch(
-        `http://localhost/finance_intro_database-main/finance_intro_database/${endpoint}`,
+        `http://localhost/finance_backend/${endpoint}`,
         {
           method: "POST",
           headers: {
@@ -109,7 +109,7 @@ function ManageBlogs() {
 
     try {
       const response = await fetch(
-        "http://localhost/finance_intro_database-main/finance_intro_database/delete_blog.php",
+        "http://localhost/finance_backend/delete_blog.php",
         {
           method: "POST",
           headers: {

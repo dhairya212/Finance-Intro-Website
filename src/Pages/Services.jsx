@@ -27,8 +27,46 @@ function Services() {
     setLoading(true);
     setError("");
 
+<<<<<<< HEAD
     try {
       const response = await fetch(API_URL);
+=======
+    const fetchServices = async () => {
+
+      try {
+
+        const response = await fetch(
+          "http://localhost/finance_backend/services.php"
+        );
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch services");
+        }
+
+        const data = await response.json();
+
+        if (data.success && Array.isArray(data.services)) {
+
+          setServices(data.services);
+
+        } else {
+
+          setError(data.message || "Unable to load services");
+
+        }
+
+      } catch (err) {
+
+        console.error("Services Fetch Error:", err);
+
+        setError(
+          "Unable to load services. Please check your server connection."
+        );
+
+      } finally {
+
+        setLoading(false);
+>>>>>>> 2002bdd43562b128e0c2ebcdc8a0b21f0e397e12
 
       if (!response.ok) {
         throw new Error(`Server Error: ${response.status}`);
