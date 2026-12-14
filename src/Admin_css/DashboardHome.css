@@ -1,22 +1,35 @@
 
 /* ======================================
+   REMOVE TOP GAP
+====================================== */
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+}
+
+body:has(.dashboard-home) #root,
+body:has(.dashboard-home) #root > *,
+body:has(.dashboard-home) main {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* ======================================
    DASHBOARD HOME
 ====================================== */
 
 .dashboard-home {
   width: 100%;
   min-height: 100vh;
-  padding: 30px;
-  background: linear-gradient(
-    135deg,
-    #edf5ff,
-    #f8fbff,
-    #eaf4ff
-  );
+  margin: 0;
+  padding: 0 30px 30px;
+  background: linear-gradient(135deg, #edf5ff, #f8fbff, #eaf4ff);
   box-sizing: border-box;
   font-family: Arial, sans-serif;
 }
-
 /* ======================================
    WELCOME SECTION
 ====================================== */
