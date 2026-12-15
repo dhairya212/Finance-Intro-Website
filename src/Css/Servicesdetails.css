@@ -2,7 +2,7 @@
 .service-details-page {
   width: 100%;
   overflow: hidden;
-  color: #12345a;
+  color: #435a18;
 }
 
 /* HERO SECTION */
@@ -10,7 +10,7 @@
 .service-details-hero {
   min-height: 400px;
   padding: 80px 8%;
-  background: linear-gradient(120deg, #eaf3ff, #ffffff);
+  background: linear-gradient(120deg, #f7faf1, #ffffff);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -24,7 +24,7 @@
 .service-details-content span,
 .service-information > span,
 .service-features > span {
-  color: #1685d4;
+  color: #86b430;
   font-weight: 700;
   letter-spacing: 2px;
 }
@@ -32,7 +32,7 @@
 .service-details-content h1 {
   font-size: 46px;
   margin: 20px 0;
-  color: #102b4e;
+  color: #435a18;
 }
 
 .service-details-content p {
@@ -46,7 +46,7 @@
   background: white;
   padding: 35px;
   border-radius: 25px;
-  box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+  box-shadow: 0 10px 35px rgba(0, 0, 0,0.08);
 }
 
 /* BUTTON */
@@ -55,7 +55,7 @@
   display: inline-block;
   margin-top: 25px;
   padding: 14px 28px;
-  background: #1685d4;
+  background: #86b430;
   color: white;
   text-decoration: none;
   border-radius: 8px;
@@ -63,7 +63,7 @@
 }
 
 .service-contact-btn:hover {
-  background: #102b4e;
+  background: #86b430;
   transform: translateY(-3px);
 }
 
@@ -78,7 +78,7 @@
 .service-features h2 {
   font-size: 34px;
   margin: 18px 0;
-  color: #102b4e;
+  color: #435a18;
 }
 
 .service-information p {
@@ -93,7 +93,7 @@
 
 .service-features {
   padding: 75px 8%;
-  background: #f0f6ff;
+  background: #f5f7fa;
   text-align: center;
 }
 
@@ -108,7 +108,7 @@
   background: white;
   padding: 30px 20px;
   border-radius: 12px;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  box-shadow: 0 5px 20px rgba(0, 0, 0,0.05);
   transition: 0.3s;
 }
 
@@ -123,8 +123,8 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #e3f3ff;
-  color: #1685d4;
+  background: #f5f9ed;
+  color: #86b430;
   font-size: 22px;
 }
 
@@ -151,7 +151,7 @@
 
 .service-details-cta a {
   display: inline-block;
-  background: #102b4e;
+  background: #86b430;
   color: white;
   text-decoration: none;
   padding: 14px 28px;
@@ -163,7 +163,7 @@
 }
 
 .back-services a {
-  color: #1685d4;
+  color: #86b430;
   text-decoration: none;
   font-weight: 600;
 }

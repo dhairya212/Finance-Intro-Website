@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Link } from "react-router-dom";
 import "../Css/Home.css";
@@ -32,13 +31,14 @@ function Home() {
           </h1>
 
           <p>
-            Welcome to Dharma Fin Solution. We help you
+            Welcome to Karma Financial Solutions. We help you
             understand financial planning, investment
             opportunities, insurance and mutual funds.
             Take the next step towards your financial goals.
           </p>
 
           <div className="hero-buttons">
+
             <Link to="/services" className="primary-btn">
               Explore Services
             </Link>
@@ -46,9 +46,11 @@ function Home() {
             <Link to="/contact" className="secondary-btn">
               Contact Us
             </Link>
+
             <Link to="/emi-calculator" className="secondary-btn">
-    EMI Calculator
-  </Link>
+              EMI Calculator
+            </Link>
+
           </div>
 
           <div className="hero-trust">
@@ -106,7 +108,7 @@ function Home() {
 
           <span>ABOUT OUR COMPANY</span>
 
-          <h2>Welcome to Dharma Fin Solution</h2>
+          <h2>Welcome to Karma Financial Solutions</h2>
 
           <p>
             Your trusted destination for understanding
@@ -239,13 +241,78 @@ function Home() {
         <h2>Ready to Plan Your Financial Future?</h2>
 
         <p>
-          Connect with Dharma Fin Solution and explore
+          Connect with Karma Financial Solutions and explore
           financial options that match your goals.
         </p>
 
         <Link to="/contact" className="cta-btn">
           Get In Touch →
         </Link>
+
+      </section>
+
+
+      {/* JOIN FINANCIAL NETWORK SECTION */}
+
+      <section className="join-network-section">
+
+        <h2>
+          🤝 Join the Karma Financial Network 🤝
+        </h2>
+
+        <p>
+          Be part of a growing legacy of financial empowerment.
+        </p>
+
+        <p>
+          Start your journey with Karma Fin Solution and help
+          others grow their wealth confidently.
+        </p>
+
+      </section>
+
+
+      {/* TRUSTED PARTNERS SECTION */}
+
+      <section className="trusted-partners-section">
+
+        <div className="section-heading">
+
+          <h2>Our Trusted Partners</h2>
+
+        </div>
+
+        <div className="partners-container">
+
+          <div className="partner-logo">
+            <img
+              src="/tata-logo.jpg"
+              alt="TATA AIA Life Insurance"
+            />
+          </div>
+
+          <div className="partner-logo">
+            <img
+              src="/policybazaar-log.jpg"
+              alt="Policybazaar"
+            />
+          </div>
+
+          <div className="partner-logo">
+            <img
+              src="/Angel-One-logo.jpg"
+              alt="Angel One"
+            />
+          </div>
+
+          <div className="partner-logo">
+            <img
+              src="/iifl-logo.jpg"
+              alt="IIFL Finance"
+            />
+          </div>
+
+        </div>
 
       </section>
 

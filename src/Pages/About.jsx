@@ -52,16 +52,15 @@ function About() {
           <span>ABOUT OUR COMPANY</span>
 
           <h1>
-            About Dharma
-            <strong> Fin Solution</strong>
+            About Karma
+            <strong> Financial Solution</strong>
           </h1>
 
           <p>
-            Welcome to Dharma Fin Solution.
-            We are committed to making financial
-            planning, investment knowledge,
-            insurance and mutual funds easier
-            to understand.
+            At Karma Financial Solutions, we believe that financial freedom isn't just a goal—it's your right.
+             Whether you're just starting your investment journey or planning for long-term wealth, we're here to guide you every step of the way.
+            With a passion for transparency, trust, and results, we offer expert-backed services to meet your unique goals.
+
           </p>
 
           <Link to="/contact" className="about-btn">
@@ -124,7 +123,7 @@ function About() {
           </h2>
 
           <p>
-            Dharma Fin Solution aims to make
+            Karma Financial Solutions aims to make
             financial knowledge accessible and
             understandable for everyone.
           </p>
@@ -271,7 +270,7 @@ function About() {
         </h2>
 
         <p>
-          Connect with Dharma Fin Solution
+          Connect with Karma Financial Solutions
           and explore your financial options.
         </p>
 

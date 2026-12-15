@@ -18,7 +18,7 @@
   padding: 80px 8%;
   min-height: 570px;
   gap: 50px;
-  background: linear-gradient(120deg, #eef6ff, #ffffff);
+  background: linear-gradient(120deg, #f9fbf4, #ffffff);
 }
 
 .hero-content {
@@ -27,7 +27,7 @@
 }
 
 .hero-tag {
-  color: #1266b2;
+  color: #435a18;
   font-size: 13px;
   font-weight: bold;
   letter-spacing: 2px;
@@ -35,18 +35,18 @@
 
 .hero-content h1 {
   font-size: 52px;
-  color: #12345a;
+  color: #435a18;
   line-height: 1.2;
   margin: 22px 0;
 }
 
 .hero-content h1 span {
   display: block;
-  color: #1685d4;
+  color: #86b430;
 }
 
 .hero-content p {
-  color: #596b80;
+  color: #435a18;
   font-size: 17px;
   line-height: 1.8;
   margin-bottom: 28px;
@@ -74,21 +74,21 @@
 }
 
 .primary-btn {
-  background: #1266b2;
+  background: #86b430;
   color: white;
 }
 
 .primary-btn:hover {
-  background: #0b477f;
+  background: #86b430;
 }
 
 .secondary-btn {
-  border: 2px solid #1266b2;
-  color: #1266b2;
+  border: 2px solid #86b430;
+  color: #435a18;
 }
 
 .secondary-btn:hover {
-  background: #1266b2;
+  background: #86b430;
   color: white;
 }
 
@@ -101,7 +101,7 @@
   flex-wrap: wrap;
   gap: 20px;
   margin-top: 30px;
-  color: #31516f;
+  color: #435a18;
   font-size: 13px;
 }
 
@@ -124,30 +124,30 @@
   padding: 30px;
   background: white;
   border-radius: 18px;
-  box-shadow: 0 15px 45px rgba(18, 52, 90, 0.13);
+  box-shadow: 0 15px 45px rgba(134, 180, 48, 0.13);
 }
 
 .finance-card-top {
   display: flex;
   justify-content: space-between;
-  color: #52657b;
+  color: #435a18;
   font-weight: bold;
 }
 
 .growth-icon {
-  color: #16a36a;
+  color: #86b430;
   font-size: 25px;
 }
 
 .growth-number {
   font-size: 27px;
   font-weight: bold;
-  color: #12345a;
+  color: #435a18;
   margin-top: 25px;
 }
 
 .finance-card p {
-  color: #8291a3;
+  color: #506c1d;
   margin-top: 10px;
 }
 
@@ -158,19 +158,19 @@
   justify-content: space-around;
   gap: 12px;
   margin-top: 30px;
-  border-bottom: 1px solid #dce6ef;
+  border-bottom: 1px solid #ecf3de;
 }
 
 .chart-bars div {
   width: 12%;
-  background: linear-gradient(#36a3ec, #1266b2);
+  background: linear-gradient(#86b430, #86b430);
   border-radius: 5px 5px 0 0;
 }
 
 .chart-footer {
   display: flex;
   justify-content: space-between;
-  color: #8291a3;
+  color: #506c1d;
   font-size: 12px;
   margin-top: 12px;
 }
@@ -179,7 +179,7 @@
   position: absolute;
   top: 5px;
   right: 5%;
-  background: #1266b2;
+  background: #86b430;
   color: white;
   width: 65px;
   height: 65px;
@@ -202,7 +202,7 @@
 
 .section-heading span,
 .why-content > span {
-  color: #1685d4;
+  color: #86b430;
   font-weight: bold;
   font-size: 13px;
   letter-spacing: 2px;
@@ -211,12 +211,12 @@
 .section-heading h2,
 .why-content h2 {
   font-size: 35px;
-  color: #12345a;
+  color: #435a18;
   margin: 15px 0;
 }
 
 .section-heading p {
-  color: #65758a;
+  color: #506c1d;
   font-size: 16px;
   line-height: 1.8;
 }
@@ -232,7 +232,7 @@
 
 .learn-btn {
   display: inline-block;
-  color: #1266b2;
+  color: #435a18;
   text-decoration: none;
   font-weight: bold;
 }
@@ -243,7 +243,7 @@
 
 .services-section {
   padding: 85px 8%;
-  background: #f5f9ff;
+  background: #f8fafc;
 }
 
 .services-grid {
@@ -263,7 +263,7 @@
 
 .service-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 25px rgba(18, 52, 90, 0.12);
+  box-shadow: 0 12px 25px rgba(134, 180, 48, 0.12);
 }
 
 .service-icon {
@@ -272,20 +272,20 @@
 }
 
 .service-card h3 {
-  color: #12345a;
+  color: #435a18;
   font-size: 19px;
   margin-bottom: 15px;
 }
 
 .service-card p {
-  color: #65758a;
+  color: #506c1d;
   font-size: 14px;
   line-height: 1.7;
   margin-bottom: 20px;
 }
 
 .service-card a {
-  color: #1266b2;
+  color: #435a18;
   text-decoration: none;
   font-weight: bold;
 }
@@ -311,7 +311,7 @@
 }
 
 .why-content p {
-  color: #65758a;
+  color: #506c1d;
   line-height: 1.8;
   margin: 20px 0;
 }
@@ -322,12 +322,12 @@
 }
 
 .why-content li {
-  color: #354b63;
+  color: #435a18;
   margin: 15px 0;
 }
 
 .why-content li span {
-  color: #16a36a;
+  color: #86b430;
   font-weight: bold;
   margin-right: 8px;
 }
@@ -336,7 +336,7 @@
   flex: 1;
   max-width: 400px;
   padding: 55px 35px;
-  background: #eaf4ff;
+  background: #f7faf1;
   border-radius: 20px;
   text-align: center;
 }
@@ -346,13 +346,13 @@
 }
 
 .why-box h3 {
-  color: #12345a;
+  color: #435a18;
   font-size: 28px;
   margin: 20px 0;
 }
 
 .why-box p {
-  color: #65758a;
+  color: #506c1d;
   line-height: 1.8;
 }
 
@@ -363,7 +363,7 @@
 .cta-section {
   padding: 75px 8%;
   text-align: center;
-  background: #123b70;
+  background: #86b430;
   color: white;
 }
 
@@ -373,7 +373,7 @@
 }
 
 .cta-section p {
-  color: #dceaff;
+  color: #f2f7e8;
   line-height: 1.8;
   margin-bottom: 28px;
 }
@@ -381,7 +381,7 @@
 .cta-btn {
   display: inline-block;
   background: white;
-  color: #1266b2;
+  color: #435a18;
   text-decoration: none;
   padding: 14px 28px;
   border-radius: 6px;
@@ -389,7 +389,7 @@
 }
 
 .cta-btn:hover {
-  background: #e4efff;
+  background: #f5f9ed;
 }
 
 /* =================================
@@ -524,7 +524,7 @@
 .primary-btn:hover,
 .secondary-btn:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(18, 52, 90, 0.2);
+  box-shadow: 0 8px 20px rgba(134, 180, 48, 0.2);
 }
 
 /* TRUST SECTION */
@@ -542,7 +542,7 @@
 }
 
 .finance-card:hover {
-  box-shadow: 0 20px 50px rgba(18, 52, 90, 0.2);
+  box-shadow: 0 20px 50px rgba(134, 180, 48, 0.2);
 }
 
 /* FLOATING RUPEE ICON */
@@ -625,7 +625,7 @@
 
 .service-card:hover {
   transform: translateY(-10px);
-  box-shadow: 0 15px 30px rgba(18, 52, 90, 0.15);
+  box-shadow: 0 15px 30px rgba(134, 180, 48, 0.15);
 }
 
 .service-icon {
@@ -649,7 +649,7 @@
 
 .why-box:hover {
   transform: translateY(-8px);
-  box-shadow: 0 15px 30px rgba(18, 52, 90, 0.12);
+  box-shadow: 0 15px 30px rgba(134, 180, 48, 0.12);
 }
 
 .why-box-icon {
@@ -814,7 +814,7 @@
   border-radius: 15px;
   text-align: center;
   text-decoration: none;
-  color: #102b4e;
+  color: #435a18;
   cursor: pointer;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
   transition: all 0.3s ease;
@@ -822,7 +822,7 @@
 
 .service-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 30px rgba(16, 43, 78, 0.15);
+  box-shadow: 0 12px 30px rgba(134, 180, 48, 0.15);
 }
 
 /* SERVICE ICON */
@@ -835,7 +835,7 @@
 /* SERVICE TITLE */
 
 .service-card h3 {
-  color: #6a8cb7;
+  color: #86b430;
   margin-bottom: 12px;
 }
 
@@ -861,7 +861,7 @@
 .service-learn-btn {
   display: inline-block;
   padding: 11px 18px;
-  background: #102b4e;
+  background: #86b430;
   color: #ffffff !important;
   text-decoration: none;
   border-radius: 7px;
@@ -871,7 +871,7 @@
 }
 
 .service-learn-btn:hover {
-  background: #1685d4;
+  background: #86b430;
   color: #ffffff !important;
 }
 
@@ -881,7 +881,7 @@
 .service-enquire-btn {
   display: inline-block;
   padding: 11px 18px;
-  background: #1685d4;
+  background: #86b430;
   color: #ffffff !important;
   text-decoration: none;
   border-radius: 7px;
@@ -891,14 +891,14 @@
 }
 
 .service-enquire-btn:hover {
-  background: #102b4e;
+  background: #86b430;
   color: #ffffff !important;
 }
 /* BUTTON ACCESSIBILITY */
 
 .service-learn-btn:focus-visible,
 .service-enquire-btn:focus-visible {
-  outline: 3px solid #1685d4;
+  outline: 3px solid #86b430;
   outline-offset: 4px;
 }
 
@@ -916,4 +916,177 @@
     box-sizing: border-box;
   }
 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   JOIN KARMA FINANCIAL NETWORK SECTION
+========================================= */
+
+.join-network-section {
+  background: linear-gradient(135deg, #435a18, #5f7f24);
+  text-align: center;
+  padding: 55px 8%;
+  overflow: hidden;
+}
+
+.join-network-section h2 {
+  color: #a8d64a;
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  line-height: 1.4;
+  animation: homeFadeDown 0.8s ease both;
+}
+
+.join-network-section p {
+  color: #f1f8e8;
+  font-size: 23px;
+  line-height: 1.7;
+  margin: 10px 0;
+  animation: homeFadeUp 1s ease both;
+}
+
+/* =========================================
+   TRUSTED PARTNERS SECTION
+========================================= */
+
+.trusted-partners-section {
+  background: #f8faf4;
+  padding: 70px 8%;
+  text-align: center;
+}
+
+.trusted-partners-section .section-heading {
+  margin-bottom: 45px;
+}
+
+.trusted-partners-section .section-heading h2 {
+  color: #435a18;
+  font-size: 40px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* PARTNERS CONTAINER */
+
+.partners-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 45px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* PARTNER LOGO BOX */
+
+.partner-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 230px;
+  height: 120px;
+  padding: 15px;
+  background: #ffffff;
+  border: 1px solid #e3ebd4;
+  border-radius: 12px;
+  transition: all 0.4s ease;
+  animation: homeFadeUp 0.8s ease both;
+}
+
+/* PARTNER IMAGE */
+
+.partner-logo img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* LOGO HOVER */
+
+.partner-logo:hover {
+  transform: translateY(-8px) scale(1.04);
+  box-shadow: 0 12px 30px rgba(67, 90, 24, 0.15);
+  border-color: #86b430;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+  .join-network-section {
+    padding: 45px 6%;
+  }
+
+  .join-network-section h2 {
+    font-size: 30px;
+  }
+
+  .join-network-section p {
+    font-size: 18px;
+  }
+
+  .trusted-partners-section {
+    padding: 55px 6%;
+  }
+
+  .trusted-partners-section .section-heading h2 {
+    font-size: 32px;
+  }
+
+  .partners-container {
+    gap: 25px;
+  }
+
+  .partner-logo {
+    width: 180px;
+    height: 100px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+
+  .join-network-section h2 {
+    font-size: 25px;
+  }
+
+  .join-network-section p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .trusted-partners-section .section-heading h2 {
+    font-size: 27px;
+  }
+
+  .partners-container {
+    gap: 15px;
+  }
+
+  .partner-logo {
+    width: 135px;
+    height: 85px;
+    padding: 10px;
+  }
 }

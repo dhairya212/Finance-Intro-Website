@@ -1,6 +1,6 @@
 
 .blog-details-container {
-  background: #f0f6ff;
+  background: #f5f7fa;
   min-height: 100vh;
   padding-bottom: 60px;
 }
@@ -8,7 +8,7 @@
 /* HERO SECTION */
 
 .blog-details-hero {
-  background: linear-gradient(135deg, #102b60, #1685d4);
+  background: linear-gradient(135deg, #86b430, #86b430);
   color: white;
   text-align: center;
   padding: 80px 20px;
@@ -32,7 +32,7 @@
 
 .blog-details-date {
   margin-top: 20px;
-  color: #e0eaff;
+  color: #f4f8eb;
 }
 
 /* IMAGE */
@@ -48,7 +48,7 @@
   height: 450px;
   object-fit: cover;
   border-radius: 18px;
-  box-shadow: 0 10px 30px rgba(16, 43, 96, 0.15);
+  box-shadow: 0 10px 30px rgba(134, 180, 48, 0.15);
 }
 
 /* CONTENT */
@@ -59,11 +59,11 @@
   padding: 35px;
   background: white;
   border-radius: 18px;
-  box-shadow: 0 8px 25px rgba(16, 43, 96, 0.08);
+  box-shadow: 0 8px 25px rgba(134, 180, 48, 0.08);
 }
 
 .blog-details-content h2 {
-  color: #102b60;
+  color: #435a18;
   font-size: 28px;
   margin-bottom: 20px;
 }
@@ -81,8 +81,8 @@
 .blog-details-conclusion {
   margin-top: 40px;
   padding: 25px;
-  background: #f0f6ff;
-  border-left: 5px solid #1685d4;
+  background: #f5f7fa;
+  border-left: 5px solid #86b430;
   border-radius: 10px;
 }
 
@@ -91,7 +91,7 @@
 .blog-back-btn {
   display: inline-block;
   margin-top: 35px;
-  background: #1685d4;
+  background: #86b430;
   color: white;
   padding: 13px 25px;
   text-decoration: none;
@@ -101,7 +101,7 @@
 }
 
 .blog-back-btn:hover {
-  background: #102b60;
+  background: #86b430;
   color: white;
   transform: translateY(-3px);
 }

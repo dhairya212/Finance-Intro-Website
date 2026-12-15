@@ -2,26 +2,13 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "../Css/Header.css";
-import Login from "./Login";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [showLogin, setShowLogin] = useState(false);
 
   // Close mobile navigation
   const closeMenu = () => {
     setMenuOpen(false);
-  };
-
-  // Open login popup
-  const openLogin = () => {
-    setMenuOpen(false);
-    setShowLogin(true);
-  };
-
-  // Close login popup
-  const closeLogin = () => {
-    setShowLogin(false);
   };
 
   return (
@@ -35,8 +22,8 @@ function Header() {
           onClick={closeMenu}
         >
           <img
-            src="/logo2222.jpg.webp"
-            alt="Dharma Fin Solution Logo"
+            src="/karma.jpg"
+            alt="Karma Financial Solutions Logo"
             className="dharma-logo-img"
           />
         </Link>
@@ -87,6 +74,15 @@ function Header() {
           <Link to="/blogs" onClick={closeMenu}>
             Blogs
           </Link>
+          
+          {/* CONTACT US - NAVIGATION */}
+          <Link
+            to="/contact"
+            className="contact-us-nav"
+            onClick={closeMenu}
+          >
+            Contact Us
+          </Link>
 
           <Link to="/faqs" onClick={closeMenu}>
             FAQs
@@ -96,50 +92,20 @@ function Header() {
             EMI Calculator
           </Link>
 
-          {/* MOBILE LOGIN BUTTON */}
-          <button
-            type="button"
-            className="dharma-login-btn mobile-login-btn"
-            onClick={openLogin}
-          >
-            Login
-          </button>
 
-          {/* MOBILE GET STARTED BUTTON */}
-          <Link
-            to="/contact"
-            className="dharma-header-btn mobile-header-btn"
-            onClick={closeMenu}
-          >
-            Get Started →
-          </Link>
+
         </nav>
 
-        {/* DESKTOP LOGIN BUTTON */}
-        <button
-          type="button"
-          className="dharma-login-btn desktop-login-btn"
-          onClick={openLogin}
-        >
-          Login
-        </button>
-
-        {/* DESKTOP GET STARTED BUTTON */}
+        {/* DESKTOP CONTACT BUTTON */}
         <Link
           to="/contact"
           className="dharma-header-btn desktop-header-btn"
+          onClick={closeMenu}
         >
           Get Started →
         </Link>
 
       </div>
-
-      {/* LOGIN POPUP */}
-      <Login
-        isOpen={showLogin}
-        onClose={closeLogin}
-      />
-
     </header>
   );
 }

@@ -19,7 +19,7 @@
   justify-content: space-between;
   gap: 50px;
   padding: 85px 8%;
-  background: #f0f6ff;
+  background: #f5f7fa;
 }
 
 .why-hero-content {
@@ -29,24 +29,24 @@
 .why-hero-content > span,
 .why-heading > span,
 .why-info-content > span {
-  color: #1685d4;
+  color: #86b430;
   font-size: 13px;
   font-weight: bold;
   letter-spacing: 2px;
 }
 
 .why-hero-content h1 {
-  color: #12345a;
+  color: #435a18;
   font-size: 48px;
   margin: 20px 0;
 }
 
 .why-hero-content h1 strong {
-  color: #1685d4;
+  color: #86b430;
 }
 
 .why-hero-content p {
-  color: #65758a;
+  color: #506c1d;
   font-size: 16px;
   line-height: 1.8;
   margin-bottom: 30px;
@@ -55,7 +55,7 @@
 .why-main-btn {
   display: inline-block;
   padding: 14px 28px;
-  background: #1266b2;
+  background: #86b430;
   color: white;
   text-decoration: none;
   border-radius: 6px;
@@ -64,7 +64,7 @@
 }
 
 .why-main-btn:hover {
-  background: #0b477f;
+  background: #86b430;
   transform: translateY(-3px);
 }
 
@@ -89,15 +89,15 @@
   border-radius: 50%;
   background: linear-gradient(
     135deg,
-    #e0f2fe,
-    #bfdbfe,
-    #eff6ff
+    #f3f7ea,
+    #e6f0d4,
+    #f9fbf4
   );
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
-  box-shadow: 0 20px 50px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 20px 50px rgba(134, 180, 48, 0.15);
 }
 
 /* Main Big Icon */
@@ -122,7 +122,7 @@
   justify-content: center;
   font-size: 42px;
   position: absolute;
-  box-shadow: 0 10px 25px rgba(16, 43, 96, 0.15);
+  box-shadow: 0 10px 25px rgba(134, 180, 48, 0.15);
   transition: 0.3s ease;
 }
 
@@ -173,13 +173,13 @@
 }
 
 .why-heading h2 {
-  color: #12345a;
+  color: #435a18;
   font-size: 36px;
   margin: 15px 0;
 }
 
 .why-heading p {
-  color: #65758a;
+  color: #506c1d;
   line-height: 1.8;
 }
 
@@ -195,17 +195,17 @@
 
 .why-card {
   padding: 35px 22px;
-  background: #f5f9ff;
+  background: #f8fafc;
   border-radius: 12px;
   text-align: center;
-  border: 1px solid #e5edf7;
+  border: 1px solid #f2f7e9;
   transition: 0.3s ease;
 }
 
 .why-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 25px rgba(18, 52, 90, 0.12);
-  border-color: #1685d4;
+  box-shadow: 0 12px 25px rgba(134, 180, 48, 0.12);
+  border-color: #86b430;
 }
 
 .why-card-icon {
@@ -214,14 +214,14 @@
 }
 
 .why-card h3 {
-  color: #12345a;
+  color: #435a18;
   font-size: 19px;
   margin-bottom: 15px;
   line-height: 1.5;
 }
 
 .why-card p {
-  color: #65758a;
+  color: #506c1d;
   font-size: 14px;
   line-height: 1.8;
 }
@@ -235,7 +235,7 @@
   align-items: center;
   gap: 65px;
   padding: 85px 8%;
-  background: #f5f9ff;
+  background: #f8fafc;
 }
 
 .why-info-image {
@@ -247,7 +247,7 @@
   height: 370px;
   object-fit: cover;
   border-radius: 15px;
-  box-shadow: 0 12px 30px rgba(18, 52, 90, 0.12);
+  box-shadow: 0 12px 30px rgba(134, 180, 48, 0.12);
 }
 
 .why-info-content {
@@ -255,14 +255,14 @@
 }
 
 .why-info-content h2 {
-  color: #12345a;
+  color: #435a18;
   font-size: 34px;
   line-height: 1.4;
   margin: 18px 0;
 }
 
 .why-info-content p {
-  color: #65758a;
+  color: #506c1d;
   line-height: 1.8;
   margin-bottom: 25px;
 }
@@ -274,21 +274,21 @@
 }
 
 .why-info-content li {
-  color: #354b63;
+  color: #435a18;
   margin-bottom: 17px;
   font-size: 15px;
 }
 
 .why-learn-btn {
   display: inline-block;
-  color: #1266b2;
+  color: #435a18;
   text-decoration: none;
   font-weight: bold;
   transition: 0.3s ease;
 }
 
 .why-learn-btn:hover {
-  color: #0789df;
+  color: #86b430;
   transform: translateX(5px);
 }
 
@@ -298,7 +298,7 @@
 
 .why-cta {
   padding: 75px 8%;
-  background: linear-gradient(120deg, #1266b2, #12345a);
+  background: linear-gradient(120deg, #86b430, #86b430);
   text-align: center;
   color: white;
 }
@@ -309,7 +309,7 @@
 }
 
 .why-cta p {
-  color: #dceaff;
+  color: #f2f7e8;
   line-height: 1.8;
   margin-bottom: 28px;
 }
@@ -318,7 +318,7 @@
   display: inline-block;
   padding: 14px 28px;
   background: white;
-  color: #1266b2;
+  color: #435a18;
   text-decoration: none;
   border-radius: 6px;
   font-weight: bold;
@@ -326,7 +326,7 @@
 }
 
 .why-cta-btn:hover {
-  background: #e5efff;
+  background: #f5f9ee;
   transform: translateY(-3px);
 }
 
@@ -481,21 +481,21 @@
 .why-commitment-icon {
   width: 85px;
   height: 85px;
-  background: linear-gradient(135deg, #e0f2fe, #bfdbfe);
-  color: #1266b2;
+  background: linear-gradient(135deg, #f3f7ea, #e6f0d4);
+  color: #435a18;
   border-radius: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 45px;
   margin-bottom: 25px;
-  box-shadow: 0 8px 20px rgba(18, 102, 178, 0.12);
+  box-shadow: 0 8px 20px rgba(134, 180, 48, 0.12);
   transition: 0.3s ease;
 }
 
 .why-commitment-icon:hover {
   transform: translateY(-5px);
-  box-shadow: 0 12px 25px rgba(18, 102, 178, 0.2);
+  box-shadow: 0 12px 25px rgba(134, 180, 48, 0.2);
 }
 
 /* Mobile Responsive */
@@ -558,7 +558,7 @@ img:hover {
 }
 
 .why-icon-circle:hover {
-  box-shadow: 0 25px 60px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 25px 60px rgba(134, 180, 48, 0.25);
 }
 
 /* FLOATING ICON ANIMATIONS */
@@ -583,7 +583,7 @@ img:hover {
 
 .why-floating-icon:hover {
   transform: scale(1.15);
-  box-shadow: 0 15px 30px rgba(16, 43, 96, 0.2);
+  box-shadow: 0 15px 30px rgba(134, 180, 48, 0.2);
 }
 
 /* HERO BUTTON */
@@ -594,7 +594,7 @@ img:hover {
 
 .why-main-btn:hover {
   transform: translateY(-5px) scale(1.03);
-  box-shadow: 0 8px 20px rgba(18, 52, 90, 0.2);
+  box-shadow: 0 8px 20px rgba(134, 180, 48, 0.2);
 }
 
 /* REASONS HEADING */
@@ -614,8 +614,8 @@ img:hover {
 
 .why-card:hover {
   transform: translateY(-12px) scale(1.02);
-  box-shadow: 0 15px 30px rgba(18, 52, 90, 0.15);
-  border-color: #1685d4;
+  box-shadow: 0 15px 30px rgba(134, 180, 48, 0.15);
+  border-color: #86b430;
 }
 
 /* REASONS CARD ICON */
@@ -638,7 +638,7 @@ img:hover {
 
 .why-info-image img:hover {
   transform: scale(1.04);
-  box-shadow: 0 18px 35px rgba(18, 52, 90, 0.2);
+  box-shadow: 0 18px 35px rgba(134, 180, 48, 0.2);
 }
 
 /* INFORMATION CONTENT */
@@ -685,7 +685,7 @@ img:hover {
 
 .why-commitment-icon:hover {
   transform: scale(1.1);
-  box-shadow: 0 15px 30px rgba(18, 102, 178, 0.2);
+  box-shadow: 0 15px 30px rgba(134, 180, 48, 0.2);
 }
 
 /* =========================================

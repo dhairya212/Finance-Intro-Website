@@ -1,16 +1,44 @@
-
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "../Css/Blogs.css";
-import blogs from "../Data/Blogsdata";
 
 function Blogs() {
+
+  // Store blogs fetched from the backend
+  const [blogs, setBlogs] = useState([]);
+
+  // Loading state
+  const [loading, setLoading] = useState(true);
+
+  // Fetch blogs from API
+  useEffect(() => {
+
+    fetch("https://admin.karmafinancial.in/api/blog-posts")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to fetch blogs");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setBlogs(data);
+      })
+      .catch((error) => {
+        console.error("Error fetching blogs:", error);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+
+  }, []);
+
   return (
     <div className="blogs-container">
 
       {/* HERO SECTION */}
       <section className="blogs-hero">
         <h1>Our Latest Blogs</h1>
+
         <p>
           Explore financial tips, investment ideas, and expert guidance
           to make smarter financial decisions.
@@ -22,53 +50,64 @@ function Blogs() {
 
         <div className="blogs-heading">
           <h2>Latest Articles</h2>
-          <p>Learn more about managing and growing your money.</p>
+
+          <p>
+            Learn more about managing and growing your money.
+          </p>
         </div>
 
         <div className="blogs-grid">
 
-          {blogs.map((blog) => (
-            <div className="blog-card" key={blog.id}>
+          {loading ? (
+            <p>Loading blogs...</p>
+          ) : blogs.length === 0 ? (
+            <p>No blogs available.</p>
+          ) : (
 
-              <img
-                src={blog.image}
-                alt={blog.title}
-                className="blog-image"
-              />
+            blogs.map((blog) => (
+              <div className="blog-card" key={blog.id}>
 
-              <div className="blog-content">
+                <img
+                  src={blog.image}
+                  alt={blog.title}
+                  className="blog-image"
+                />
 
-                <span className="blog-category">
-                  {blog.category}
-                </span>
+                <div className="blog-content">
 
-                <p className="blog-date">
-                  {blog.date}
-                </p>
+                  <span className="blog-category">
+                    {blog.category}
+                  </span>
 
-                <h3>{blog.title}</h3>
+                  <p className="blog-date">
+                    {blog.date}
+                  </p>
 
-                <p className="blog-description">
-                  {blog.description}
-                </p>
+                  <h3>{blog.title}</h3>
 
-                {/* OPEN SPECIFIC BLOG */}
-                <Link
-                  to={`/blogs/${blog.id}`}
-                  className="blog-btn"
-                >
-                  Read More →
-                </Link>
+                  <p className="blog-description">
+                    {blog.description}
+                  </p>
 
+                  <Link
+                    to={`/blogs/${blog.id}`}
+                    className="blog-btn"
+                  >
+                    Read More →
+                  </Link>
+
+                </div>
               </div>
-            </div>
-          ))}
+            ))
+
+          )}
 
         </div>
       </section>
 
       {/* CTA SECTION */}
       <section className="blogs-cta">
+
         <h2>Need Financial Guidance?</h2>
 
         <p>
@@ -81,6 +120,7 @@ function Blogs() {
         >
           Contact Us
         </Link>
+
       </section>
 
     </div>

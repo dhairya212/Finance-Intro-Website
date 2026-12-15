@@ -18,7 +18,7 @@
   gap: 50px;
   padding: 90px 8%;
   min-height: 500px;
-  background: linear-gradient(120deg, #edf5ff, #ffffff);
+  background: linear-gradient(120deg, #f8fbf3, #ffffff);
 }
 
 .about-hero-content {
@@ -29,7 +29,7 @@
 .about-intro-content > span,
 .about-heading > span,
 .about-why-content > span {
-  color: #1685d4;
+  color: #86b430;
   font-size: 13px;
   font-weight: bold;
   letter-spacing: 2px;
@@ -37,18 +37,18 @@
 
 .about-hero-content h1 {
   font-size: 48px;
-  color: #12345a;
+  color: #435a18;
   line-height: 1.3;
   margin: 20px 0;
 }
 
 .about-hero-content h1 strong {
   display: block;
-  color: #1685d4;
+  color: #86b430;
 }
 
 .about-hero-content p {
-  color: #65758a;
+  color: #506c1d;
   font-size: 16px;
   line-height: 1.8;
   margin-bottom: 30px;
@@ -56,7 +56,7 @@
 
 .about-btn {
   display: inline-block;
-  background: #1266b2;
+  background: #86b430;
   color: white;
   text-decoration: none;
   padding: 14px 28px;
@@ -66,7 +66,7 @@
 }
 
 .about-btn:hover {
-  background: #0b477f;
+  background: #86b430;
 }
 
 /* =========================
@@ -80,7 +80,7 @@
   background: white;
   border-radius: 18px;
   text-align: center;
-  box-shadow: 0 15px 40px rgba(18, 52, 90, 0.12);
+  box-shadow: 0 15px 40px rgba(134, 180, 48, 0.12);
 }
 
 .about-card-icon {
@@ -89,12 +89,12 @@
 }
 
 .about-hero-card h2 {
-  color: #12345a;
+  color: #435a18;
   margin-bottom: 15px;
 }
 
 .about-hero-card p {
-  color: #65758a;
+  color: #506c1d;
   line-height: 1.7;
 }
 
@@ -103,16 +103,16 @@
   justify-content: space-around;
   margin-top: 35px;
   padding-top: 25px;
-  border-top: 1px solid #e1e9f2;
+  border-top: 1px solid #eff5e3;
 }
 
 .about-card-stats h3 {
-  color: #1685d4;
+  color: #86b430;
   font-size: 25px;
 }
 
 .about-card-stats span {
-  color: #65758a;
+  color: #506c1d;
   font-size: 13px;
 }
 
@@ -130,7 +130,7 @@
 .about-intro-image {
   flex: 1;
   min-height: 330px;
-  background: linear-gradient(135deg, #1266b2, #12345a);
+  background: linear-gradient(135deg, #86b430, #86b430);
   border-radius: 18px;
   display: flex;
   flex-direction: column;
@@ -152,7 +152,7 @@
 }
 
 .about-intro-image p {
-  color: #dceaff;
+  color: #f2f7e8;
 }
 
 .about-intro-content {
@@ -160,21 +160,21 @@
 }
 
 .about-intro-content h2 {
-  color: #12345a;
+  color: #435a18;
   font-size: 34px;
   line-height: 1.4;
   margin: 18px 0;
 }
 
 .about-intro-content p {
-  color: #65758a;
+  color: #506c1d;
   line-height: 1.8;
   margin-bottom: 18px;
 }
 
 .about-link {
   display: inline-block;
-  color: #1266b2;
+  color: #435a18;
   font-weight: bold;
   text-decoration: none;
   margin-top: 10px;
@@ -189,7 +189,7 @@
   grid-template-columns: repeat(2, 1fr);
   gap: 30px;
   padding: 75px 8%;
-  background: #f5f9ff;
+  background: #f8fafc;
 }
 
 .mission-card {
@@ -206,12 +206,12 @@
 }
 
 .mission-card h2 {
-  color: #12345a;
+  color: #435a18;
   margin-bottom: 15px;
 }
 
 .mission-card p {
-  color: #65758a;
+  color: #506c1d;
   line-height: 1.8;
 }
 
@@ -230,13 +230,13 @@
 }
 
 .about-heading h2 {
-  color: #12345a;
+  color: #435a18;
   font-size: 36px;
   margin: 15px 0;
 }
 
 .about-heading p {
-  color: #65758a;
+  color: #506c1d;
   line-height: 1.8;
 }
 
@@ -247,7 +247,7 @@
 }
 
 .value-card {
-  background: #f5f9ff;
+  background: #f8fafc;
   padding: 30px 20px;
   border-radius: 12px;
   text-align: center;
@@ -256,7 +256,7 @@
 
 .value-card:hover {
   transform: translateY(-7px);
-  box-shadow: 0 10px 25px rgba(18, 52, 90, 0.1);
+  box-shadow: 0 10px 25px rgba(134, 180, 48, 0.1);
 }
 
 .value-icon {
@@ -265,12 +265,12 @@
 }
 
 .value-card h3 {
-  color: #12345a;
+  color: #435a18;
   margin-bottom: 12px;
 }
 
 .value-card p {
-  color: #65758a;
+  color: #506c1d;
   font-size: 14px;
   line-height: 1.8;
 }
@@ -284,7 +284,7 @@
   align-items: center;
   gap: 50px;
   padding: 85px 8%;
-  background: #f5f9ff;
+  background: #f8fafc;
 }
 
 .about-why-content {
@@ -293,12 +293,12 @@
 
 .about-why-content h2 {
   font-size: 36px;
-  color: #12345a;
+  color: #435a18;
   margin: 18px 0;
 }
 
 .about-why-content p {
-  color: #65758a;
+  color: #506c1d;
   line-height: 1.8;
   margin-bottom: 25px;
 }
@@ -312,11 +312,11 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 17px;
-  color: #354b63;
+  color: #435a18;
 }
 
 .about-why-content li span {
-  color: #16a36a;
+  color: #86b430;
   font-weight: bold;
   font-size: 20px;
 }
@@ -325,7 +325,7 @@
   flex: 1;
   max-width: 400px;
   min-height: 300px;
-  background: #123b70;
+  background: #86b430;
   border-radius: 18px;
   display: flex;
   flex-direction: column;
@@ -346,7 +346,7 @@
 }
 
 .about-why-image p {
-  color: #dceaff;
+  color: #f2f7e8;
   line-height: 1.8;
 }
 
@@ -357,7 +357,7 @@
 .about-cta {
   padding: 75px 8%;
   text-align: center;
-  background: linear-gradient(120deg, #1266b2, #12345a);
+  background: linear-gradient(120deg, #86b430, #86b430);
   color: white;
 }
 
@@ -367,7 +367,7 @@
 }
 
 .about-cta p {
-  color: #dceaff;
+  color: #f2f7e8;
   margin-bottom: 28px;
   line-height: 1.8;
 }
@@ -375,7 +375,7 @@
 .about-cta-btn {
   display: inline-block;
   background: white;
-  color: #1266b2;
+  color: #435a18;
   padding: 14px 28px;
   border-radius: 6px;
   text-decoration: none;
@@ -383,7 +383,7 @@
 }
 
 .about-cta-btn:hover {
-  background: #e5efff;
+  background: #f5f9ee;
 }
 
 /* =========================
@@ -504,7 +504,7 @@
 
 .about-btn:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(18, 52, 90, 0.2);
+  box-shadow: 0 8px 20px rgba(134, 180, 48, 0.2);
 }
 
 /* INTRO SECTION */
@@ -538,7 +538,7 @@
 
 .mission-card:hover {
   transform: translateY(-10px);
-  box-shadow: 0 15px 30px rgba(18, 52, 90, 0.12);
+  box-shadow: 0 15px 30px rgba(134, 180, 48, 0.12);
 }
 
 .mission-icon {
@@ -563,7 +563,7 @@
 
 .value-card:hover {
   transform: translateY(-12px) scale(1.02);
-  box-shadow: 0 12px 28px rgba(18, 52, 90, 0.13);
+  box-shadow: 0 12px 28px rgba(134, 180, 48, 0.13);
 }
 
 /* VALUE ICON */
@@ -590,7 +590,7 @@
 
 .about-why-image:hover {
   transform: translateY(-10px);
-  box-shadow: 0 15px 30px rgba(18, 52, 90, 0.2);
+  box-shadow: 0 15px 30px rgba(134, 180, 48, 0.2);
 }
 
 /* WHY ICON */

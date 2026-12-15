@@ -3,7 +3,7 @@
 
 .emi-section {
   padding: 80px 7%;
-  background: #f0f6ff;
+  background: #f5f7fa;
   min-height: 100vh;
 }
 
@@ -16,21 +16,21 @@
 }
 
 .emi-subtitle {
-  color: #1685d4;
+  color: #86b430;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
 }
 
 .emi-heading h1 {
-  color: #12345a;
+  color: #435a18;
   font-size: 38px;
   margin: 12px 0;
   font-weight: 700;
 }
 
 .emi-heading p {
-  color: #667085;
+  color: #506c1d;
   font-size: 16px;
   line-height: 1.7;
 }
@@ -54,12 +54,12 @@
   padding: 32px;
   border-radius: 15px;
 
-  box-shadow: 0 8px 30px rgba(18, 52, 90, 0.08);
+  box-shadow: 0 8px 30px rgba(134, 180, 48, 0.08);
 }
 
 .emi-input-card h2,
 .emi-result-header h2 {
-  color: #12345a;
+  color: #435a18;
   font-size: 23px;
   margin: 0 0 28px;
 }
@@ -72,7 +72,7 @@
 
 .emi-field label {
   display: block;
-  color: #344054;
+  color: #435a18;
   font-size: 15px;
   font-weight: 600;
   margin-bottom: 10px;
@@ -84,10 +84,10 @@
 
   padding: 14px 15px;
 
-  border: 1px solid #dce4ef;
+  border: 1px solid #ecf3de;
   border-radius: 8px;
 
-  color: #12345a;
+  color: #435a18;
   background: #ffffff;
 
   font-size: 15px;
@@ -96,8 +96,8 @@
 }
 
 .emi-field input:focus {
-  border-color: #1685d4;
-  box-shadow: 0 0 0 3px rgba(22, 133, 212, 0.1);
+  border-color: #86b430;
+  box-shadow: 0 0 0 3px rgba(134, 180, 48, 0.1);
 }
 
 /* RESET BUTTON */
@@ -106,7 +106,7 @@
   width: 100%;
   padding: 14px;
 
-  background: #12345a;
+  background: #86b430;
   color: #ffffff;
 
   border: none;
@@ -120,13 +120,13 @@
 }
 
 .emi-reset-btn:hover {
-  background: #1685d4;
+  background: #86b430;
 }
 
 /* RESULT CARD */
 
 .emi-result-card {
-  border-top: 5px solid #1685d4;
+  border-top: 5px solid #86b430;
 }
 
 .emi-result-header {
@@ -141,7 +141,7 @@
 }
 
 .emi-result-header span {
-  color: #1685d4;
+  color: #86b430;
   font-size: 12px;
   font-weight: 600;
 }
@@ -149,7 +149,7 @@
 /* MAIN EMI RESULT */
 
 .emi-main-result {
-  background: #12345a;
+  background: #86b430;
   padding: 25px;
   border-radius: 12px;
   text-align: center;
@@ -157,7 +157,7 @@
 }
 
 .emi-main-result p {
-  color: #dce8f7;
+  color: #eff5e3;
   margin: 0 0 10px;
   font-size: 15px;
 }
@@ -184,16 +184,16 @@
   gap: 12px;
 
   padding-bottom: 14px;
-  border-bottom: 1px solid #edf0f5;
+  border-bottom: 1px solid #f5f9ed;
 }
 
 .emi-result-item span {
-  color: #667085;
+  color: #506c1d;
   font-size: 14px;
 }
 
 .emi-result-item strong {
-  color: #12345a;
+  color: #435a18;
   font-size: 15px;
   text-align: right;
 }
@@ -205,7 +205,7 @@
 }
 
 .emi-breakdown h3 {
-  color: #12345a;
+  color: #435a18;
   font-size: 17px;
   margin-bottom: 15px;
 }
@@ -215,16 +215,16 @@
   display: flex;
   overflow: hidden;
   border-radius: 20px;
-  background: #edf0f5;
+  background: #f5f9ed;
 }
 
 .emi-principal-bar {
-  background: #12345a;
+  background: #86b430;
   height: 100%;
 }
 
 .emi-interest-bar {
-  background: #1685d4;
+  background: #86b430;
   height: 100%;
 }
 
@@ -234,7 +234,7 @@
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 15px;
-  color: #667085;
+  color: #506c1d;
   font-size: 12px;
 }
 
@@ -248,11 +248,11 @@
 }
 
 .principal-dot {
-  background: #12345a;
+  background: #86b430;
 }
 
 .interest-dot {
-  background: #1685d4;
+  background: #86b430;
 }
 
 /* ERROR */
@@ -275,10 +275,10 @@
   padding: 18px;
 
   background: #ffffff;
-  border-left: 4px solid #1685d4;
+  border-left: 4px solid #86b430;
   border-radius: 6px;
 
-  color: #667085;
+  color: #506c1d;
   font-size: 13px;
   line-height: 1.7;
 }

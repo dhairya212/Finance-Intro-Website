@@ -6,7 +6,7 @@
 
 /* Hero Section */
 .faqs-hero {
-  background: linear-gradient(135deg, #0d47a1, #2563eb);
+  background: linear-gradient(135deg, #86b430, #86b430);
   color: white;
   text-align: center;
   padding: 30px 8%;
@@ -35,13 +35,13 @@
 }
 
 .faqs-heading h2 {
-  color: #12336b;
+  color: #435a18;
   font-size: 32px;
   margin-bottom: 12px;
 }
 
 .faqs-heading p {
-  color: #64748b;
+  color: #506c1d;
 }
 
 /* FAQ Items */
@@ -53,7 +53,7 @@
 
 .faq-item {
   background: white;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #eef5e3;
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
@@ -69,49 +69,49 @@
   align-items: center;
   text-align: left;
   cursor: pointer;
-  color: #12336b;
+  color: #435a18;
   font-size: 17px;
   font-weight: bold;
 }
 
 .faq-question:hover {
-  background: #eff6ff;
+  background: #f9fbf4;
 }
 
 .faq-icon {
-  color: #2563eb;
+  color: #86b430;
   font-size: 25px;
   margin-left: 15px;
 }
 
 .faq-answer {
   padding: 0 20px 20px;
-  color: #64748b;
+  color: #506c1d;
   line-height: 1.8;
   font-size: 15px;
 }
 
 /* Contact Section */
 .faqs-contact {
-  background: #eaf2ff;
+  background: #f7faf1;
   text-align: center;
   padding: 55px 20px;
 }
 
 .faqs-contact h2 {
-  color: #12336b;
+  color: #435a18;
   font-size: 30px;
   margin-bottom: 12px;
 }
 
 .faqs-contact p {
-  color: #64748b;
+  color: #506c1d;
   margin-bottom: 22px;
 }
 
 .faqs-btn {
   display: inline-block;
-  background: #2563eb;
+  background: #86b430;
   color: white;
   padding: 13px 28px;
   border-radius: 6px;
@@ -120,7 +120,7 @@
 }
 
 .faqs-btn:hover {
-  background: #12336b;
+  background: #86b430;
 }
 
 /* Responsive Design */
@@ -176,8 +176,8 @@
 
 .faq-item:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(18, 52, 90, 0.1);
-  border-color: #2563eb;
+  box-shadow: 0 8px 20px rgba(134, 180, 48, 0.1);
+  border-color: #86b430;
 }
 
 /* FAQ QUESTION */
@@ -188,7 +188,7 @@
 }
 
 .faq-question:hover {
-  color: #2563eb;
+  color: #86b430;
 }
 
 /* FAQ ICON */
@@ -225,9 +225,9 @@
 }
 
 .faqs-btn:hover {
-  background: #12336b;
+  background: #86b430;
   transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+  box-shadow: 0 8px 20px rgba(134, 180, 48, 0.2);
 }
 
 /* =========================================

@@ -1,13 +1,17 @@
-
 import React, { useState } from "react";
 import "../Css/EMICalculator.css";
 
 function EMICalculator() {
 
-  // Store calculator input values
-  const [loanAmount, setLoanAmount] = useState(1000000);
-  const [interestRate, setInterestRate] = useState(8.5);
-  const [loanTenure, setLoanTenure] = useState(5);
+  // Default values
+  const defaultLoanAmount = 1000000;
+  const defaultInterestRate = 8.5;
+  const defaultLoanTenure = 5;
+
+  // Input states
+  const [loanAmount, setLoanAmount] = useState(defaultLoanAmount);
+  const [interestRate, setInterestRate] = useState(defaultInterestRate);
+  const [loanTenure, setLoanTenure] = useState(defaultLoanTenure);
 
   // Calculate EMI
   const calculateEMI = () => {
@@ -16,37 +20,51 @@ function EMICalculator() {
     const annualRate = Number(interestRate);
     const years = Number(loanTenure);
 
+    // Input validation
     if (
+      loanAmount === "" ||
+      interestRate === "" ||
+      loanTenure === "" ||
       !Number.isFinite(principal) ||
       !Number.isFinite(annualRate) ||
       !Number.isFinite(years) ||
       principal <= 0 ||
+      principal > 1000000000 ||
       annualRate < 0 ||
-      years <= 0
+      annualRate > 100 ||
+      years <= 0 ||
+      years > 50
     ) {
       return null;
     }
 
-    // Convert annual interest into monthly interest
+    // Monthly interest rate
     const monthlyRate = annualRate / 12 / 100;
 
-    // Convert years into months
+    // Total months
     const months = years * 12;
 
     let emi;
 
-    // Handle zero interest separately
+    // EMI calculation
     if (monthlyRate === 0) {
+
       emi = principal / months;
+
     } else {
+
       const power = Math.pow(1 + monthlyRate, months);
 
       emi =
         (principal * monthlyRate * power) /
         (power - 1);
+
     }
 
+    // Total payment
     const totalPayment = emi * months;
+
+    // Total interest
     const totalInterest = totalPayment - principal;
 
     return {
@@ -60,22 +78,27 @@ function EMICalculator() {
 
   const result = calculateEMI();
 
-  // Format Indian currency
+  // Currency format
   const formatCurrency = (amount) => {
+
     return new Intl.NumberFormat("en-IN", {
       style: "currency",
       currency: "INR",
       maximumFractionDigits: 0
     }).format(amount);
+
   };
 
-  // Reset calculator
+  // RESET FUNCTION
   const resetCalculator = () => {
-    setLoanAmount(1000000);
-    setInterestRate(8.5);
-    setLoanTenure(5);
+
+    setLoanAmount(defaultLoanAmount);
+    setInterestRate(defaultInterestRate);
+    setLoanTenure(defaultLoanTenure);
+
   };
 
+  // Payment percentages
   const principalPercentage = result
     ? (result.principal / result.totalPayment) * 100
     : 0;
@@ -85,9 +108,13 @@ function EMICalculator() {
     : 0;
 
   return (
+
     <section className="emi-section">
 
+      {/* HEADING */}
+
       <div className="emi-heading">
+
         <span className="emi-subtitle">
           SMART FINANCIAL TOOL
         </span>
@@ -98,6 +125,7 @@ function EMICalculator() {
           Calculate your monthly loan EMI, total interest
           and repayment amount with our easy-to-use calculator.
         </p>
+
       </div>
 
       <div className="emi-container">
@@ -108,6 +136,8 @@ function EMICalculator() {
 
           <h2>Loan Details</h2>
 
+          {/* Loan Amount */}
+
           <div className="emi-field">
 
             <label>Loan Amount (₹)</label>
@@ -117,11 +147,15 @@ function EMICalculator() {
               min="1"
               max="1000000000"
               value={loanAmount}
-              onChange={(e) => setLoanAmount(e.target.value)}
+              onChange={(e) =>
+                setLoanAmount(e.target.value)
+              }
               placeholder="Enter loan amount"
             />
 
           </div>
+
+          {/* Interest Rate */}
 
           <div className="emi-field">
 
@@ -133,11 +167,15 @@ function EMICalculator() {
               max="100"
               step="0.1"
               value={interestRate}
-              onChange={(e) => setInterestRate(e.target.value)}
+              onChange={(e) =>
+                setInterestRate(e.target.value)
+              }
               placeholder="Enter interest rate"
             />
 
           </div>
+
+          {/* Loan Tenure */}
 
           <div className="emi-field">
 
@@ -148,16 +186,20 @@ function EMICalculator() {
               min="1"
               max="50"
               value={loanTenure}
-              onChange={(e) => setLoanTenure(e.target.value)}
+              onChange={(e) =>
+                setLoanTenure(e.target.value)
+              }
               placeholder="Enter loan tenure"
             />
 
           </div>
 
+          {/* RESET BUTTON */}
+
           <button
             className="emi-reset-btn"
-            onClick={resetCalculator}
             type="button"
+            onClick={resetCalculator}
           >
             Reset Calculator
           </button>
@@ -169,12 +211,18 @@ function EMICalculator() {
         <div className="emi-result-card">
 
           <div className="emi-result-header">
+
             <h2>Your EMI Summary</h2>
+
             <span>Estimated Results</span>
+
           </div>
 
           {result ? (
+
             <>
+
+              {/* MAIN EMI */}
 
               <div className="emi-main-result">
 
@@ -186,36 +234,48 @@ function EMICalculator() {
 
               </div>
 
+              {/* RESULTS */}
+
               <div className="emi-result-list">
 
                 <div className="emi-result-item">
+
                   <span>Loan Amount</span>
 
                   <strong>
                     {formatCurrency(result.principal)}
                   </strong>
+
                 </div>
 
                 <div className="emi-result-item">
+
                   <span>Total Interest</span>
 
                   <strong>
                     {formatCurrency(result.totalInterest)}
                   </strong>
+
                 </div>
 
                 <div className="emi-result-item">
+
                   <span>Total Payment</span>
 
                   <strong>
                     {formatCurrency(result.totalPayment)}
                   </strong>
+
                 </div>
 
                 <div className="emi-result-item">
+
                   <span>Total Months</span>
 
-                  <strong>{result.months}</strong>
+                  <strong>
+                    {result.months}
+                  </strong>
+
                 </div>
 
               </div>
@@ -247,13 +307,21 @@ function EMICalculator() {
                 <div className="emi-legend">
 
                   <div>
+
                     <span className="principal-dot"></span>
-                    Principal ({principalPercentage.toFixed(1)}%)
+
+                    Principal (
+                    {principalPercentage.toFixed(1)}%)
+
                   </div>
 
                   <div>
+
                     <span className="interest-dot"></span>
-                    Interest ({interestPercentage.toFixed(1)}%)
+
+                    Interest (
+                    {interestPercentage.toFixed(1)}%)
+
                   </div>
 
                 </div>
@@ -261,26 +329,50 @@ function EMICalculator() {
               </div>
 
             </>
+
           ) : (
+
             <div className="emi-error">
-              Please enter a valid loan amount, interest rate
-              and loan tenure within the allowed limits.
+
+              Please enter valid loan details.
+
+              <br />
+
+              Loan Amount: ₹1 to ₹1,00,00,00,000
+
+              <br />
+
+              Interest Rate: 0% to 100%
+
+              <br />
+
+              Loan Tenure: 1 to 50 years
+
             </div>
+
           )}
 
         </div>
 
       </div>
 
+      {/* DISCLAIMER */}
+
       <div className="emi-disclaimer">
-        <strong>Disclaimer:</strong> This calculator provides
-        estimated EMI values for educational purposes.
-        Actual EMI may vary depending on the lender,
-        loan terms, fees and applicable charges.
+
+        <strong>Disclaimer:</strong>
+
+        This calculator provides estimated EMI values
+        for educational purposes. Actual EMI may vary
+        depending on the lender, loan terms, fees
+        and applicable charges.
+
       </div>
 
     </section>
+
   );
+
 }
 
 export default EMICalculator;
