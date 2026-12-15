@@ -1,0 +1,274 @@
+
+/* ======================================
+   MAIN DASHBOARD LAYOUT
+====================================== */
+
+.admin-dashboard {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #f3f7fc;
+  font-family: "Segoe UI", Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+/* ======================================
+   REMOVE EXTRA TOP WHITE SPACE
+====================================== */
+
+.admin-main-content {
+  display: block !important;
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* ======================================
+   MAIN CONTENT AREA
+====================================== */
+
+.admin-dashboard-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  background: #f3f7fc;
+  box-sizing: border-box;
+}
+
+/* ======================================
+   DASHBOARD HEADER
+====================================== */
+
+.admin-dashboard-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  min-height: 100px;
+  background: #ffffff;
+
+  padding: 18px 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  border-bottom: 1px solid #e3eaf3;
+  box-shadow: 0 3px 12px rgba(16, 43, 78, 0.04);
+
+  box-sizing: border-box;
+}
+
+/* Header Text */
+
+.admin-dashboard-header-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-header-tag {
+  display: inline-block;
+  color: #1685d4;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+
+.admin-dashboard-header-text h1 {
+  margin: 0;
+  color: #102b4e;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.admin-dashboard-header-text p {
+  margin: 5px 0 0;
+  color: #718096;
+  font-size: 13px;
+}
+
+/* ======================================
+   ADMIN PROFILE
+====================================== */
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 8px 13px;
+
+  background: #f5f9ff;
+  border: 1px solid #e3edf9;
+  border-radius: 12px;
+}
+
+.admin-profile-icon {
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(135deg, #1685d4, #42a5f5);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+
+  box-shadow: 0 4px 10px rgba(22, 133, 212, 0.2);
+}
+
+.admin-profile-info h4 {
+  margin: 0;
+  color: #102b4e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-profile-info p {
+  margin: 4px 0 0;
+  color: #718096;
+  font-size: 11px;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-status-dot {
+  width: 7px;
+  height: 7px;
+
+  background: #22c55e;
+  border-radius: 50%;
+
+  display: inline-block;
+}
+
+/* ======================================
+   DASHBOARD PAGE CONTENT
+====================================== */
+
+.admin-dashboard-content {
+  flex: 1;
+
+  padding: 15px 22px 20px;
+
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+}
+
+/* ======================================
+   DASHBOARD FOOTER
+====================================== */
+
+.admin-dashboard-footer {
+  background: #ffffff;
+
+  border-top: 1px solid #e3eaf3;
+
+  padding: 12px 20px;
+  text-align: center;
+}
+
+.admin-dashboard-footer p {
+  margin: 0;
+  color: #718096;
+  font-size: 12px;
+}
+
+/* ======================================
+   TABLET RESPONSIVE
+====================================== */
+
+@media (max-width: 1024px) {
+  .admin-dashboard-header {
+    padding: 16px 20px;
+    min-height: 90px;
+  }
+
+  .admin-dashboard-content {
+    padding: 12px 18px 18px;
+  }
+
+  .admin-dashboard-header-text h1 {
+    font-size: 24px;
+  }
+}
+
+/* ======================================
+   MOBILE RESPONSIVE
+====================================== */
+
+@media (max-width: 768px) {
+  .admin-dashboard {
+    flex-direction: column;
+  }
+
+  .admin-dashboard-main {
+    width: 100%;
+  }
+
+  .admin-dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 16px 15px;
+    gap: 12px;
+  }
+
+  .admin-dashboard-header-text h1 {
+    font-size: 22px;
+  }
+
+  .admin-dashboard-header-text p {
+    font-size: 12px;
+  }
+
+  .admin-profile {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .admin-dashboard-content {
+    padding: 10px 12px 15px;
+  }
+
+  .admin-dashboard-footer {
+    padding: 12px 10px;
+  }
+}
+
+/* ======================================
+   SMALL MOBILE
+====================================== */
+
+@media (max-width: 480px) {
+  .admin-dashboard-header-text h1 {
+    font-size: 20px;
+  }
+
+  .admin-header-tag {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .admin-dashboard-content {
+    padding: 8px 8px 12px;
+  }
+}

@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "../Css/Header.css";
@@ -92,11 +91,25 @@ function Header() {
             EMI Calculator
           </Link>
 
+<<<<<<< HEAD
 
 
         </nav>
 
         {/* DESKTOP CONTACT BUTTON */}
+=======
+          {/* MOBILE GET STARTED BUTTON */}
+          <Link
+            to="/contact"
+            className="dharma-header-btn mobile-header-btn"
+            onClick={closeMenu}
+          >
+            Get Started →
+          </Link>
+        </nav>
+
+        {/* DESKTOP GET STARTED BUTTON */}
+>>>>>>> dcfa8eef4f46e00f3cecd3da9429d510054103f1
         <Link
           to="/contact"
           className="dharma-header-btn desktop-header-btn"
